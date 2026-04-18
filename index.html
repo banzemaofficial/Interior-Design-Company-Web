@@ -1,0 +1,2187 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BEN – هندسة وتصميم داخلي</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #5D4432;
+    --primary-light: #7a5c46;
+    --secondary: #E9E3DD;
+    --surface: #F9F7F5;
+    --text: #3E2B1E;
+    --text-muted: #8a7060;
+    --accent: #C9A87C;
+    --accent-dark: #a8885a;
+    --white: #ffffff;
+    --border: #ddd5cc;
+    --shadow: 0 4px 24px rgba(93,68,50,0.10);
+    --shadow-lg: 0 12px 48px rgba(93,68,50,0.16);
+    --radius: 16px;
+    --radius-sm: 8px;
+    --font-ar: 'Tajawal', sans-serif;
+    --font-en: 'Poppins', sans-serif;
+    --transition: 0.3s cubic-bezier(.4,0,.2,1);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: var(--font-ar);
+    background: var(--surface);
+    color: var(--text);
+    direction: rtl;
+    overflow-x: hidden;
+  }
+  body.en {
+    font-family: var(--font-en);
+    direction: ltr;
+  }
+
+  /* ── NAVBAR ─────────────────────────────── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    background: rgba(249,247,245,0.92);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 5%;
+    height: 72px;
+    display: flex; align-items: center; justify-content: space-between;
+    transition: box-shadow var(--transition);
+  }
+  nav.scrolled { box-shadow: var(--shadow); }
+
+  .nav-logo {
+    font-family: var(--font-en);
+    font-size: 2rem; font-weight: 800;
+    color: var(--primary);
+    letter-spacing: -1px;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--accent); }
+
+  .nav-links {
+    display: flex; gap: 8px; align-items: center;
+    list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 0.95rem; font-weight: 500;
+    padding: 8px 16px; border-radius: 50px;
+    transition: all var(--transition);
+    cursor: pointer;
+  }
+  .nav-links a:hover, .nav-links a.active {
+    color: var(--primary);
+    background: var(--secondary);
+  }
+
+  .nav-actions { display: flex; gap: 12px; align-items: center; }
+
+  .lang-btn {
+    background: var(--secondary);
+    border: none; cursor: pointer;
+    padding: 8px 18px; border-radius: 50px;
+    font-size: 0.85rem; font-weight: 600;
+    color: var(--primary);
+    transition: all var(--transition);
+    font-family: var(--font-en);
+  }
+  .lang-btn:hover { background: var(--primary); color: white; }
+
+  .nav-cta {
+    background: var(--primary);
+    color: white; border: none; cursor: pointer;
+    padding: 10px 22px; border-radius: 50px;
+    font-size: 0.9rem; font-weight: 600;
+    transition: all var(--transition);
+    font-family: inherit;
+  }
+  .nav-cta:hover { background: var(--primary-light); transform: translateY(-1px); }
+
+  .hamburger {
+    display: none; flex-direction: column; gap: 5px;
+    cursor: pointer; padding: 8px;
+    background: none; border: none;
+  }
+  .hamburger span {
+    display: block; width: 24px; height: 2px;
+    background: var(--primary); border-radius: 2px;
+    transition: all var(--transition);
+  }
+  .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  /* ── PAGES ───────────────────────────────── */
+  .page { display: none; min-height: 100vh; padding-top: 72px; }
+  .page.active { display: block; }
+
+  /* ── HERO ────────────────────────────────── */
+  .hero {
+    min-height: calc(100vh - 72px);
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center; gap: 60px;
+    padding: 80px 5% 60px;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -100px; left: -200px;
+    width: 600px; height: 600px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,168,124,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-text { position: relative; z-index: 1; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--secondary);
+    border: 1px solid var(--border);
+    padding: 6px 16px; border-radius: 50px;
+    font-size: 0.85rem; color: var(--primary); font-weight: 600;
+    margin-bottom: 24px;
+  }
+  .hero-badge::before { content: '✦'; color: var(--accent); }
+
+  .hero h1 {
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    font-weight: 800; line-height: 1.15;
+    color: var(--text); margin-bottom: 20px;
+  }
+  .hero h1 em { color: var(--accent); font-style: normal; }
+
+  .hero p {
+    font-size: 1.1rem; line-height: 1.8;
+    color: var(--text-muted); max-width: 480px;
+    margin-bottom: 40px;
+  }
+
+  .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+
+  .btn-primary {
+    background: var(--primary); color: white;
+    border: none; cursor: pointer;
+    padding: 14px 32px; border-radius: 50px;
+    font-size: 1rem; font-weight: 600;
+    font-family: inherit;
+    transition: all var(--transition);
+    text-decoration: none; display: inline-block;
+  }
+  .btn-primary:hover { background: var(--primary-light); transform: translateY(-2px); box-shadow: var(--shadow); }
+
+  .btn-outline {
+    background: transparent; color: var(--primary);
+    border: 2px solid var(--border); cursor: pointer;
+    padding: 12px 32px; border-radius: 50px;
+    font-size: 1rem; font-weight: 600;
+    font-family: inherit;
+    transition: all var(--transition);
+    text-decoration: none; display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--primary); background: var(--secondary); }
+
+  .hero-stats {
+    display: flex; gap: 32px; margin-top: 56px;
+    padding-top: 40px; border-top: 1px solid var(--border);
+  }
+  .stat-item { text-align: center; }
+  .stat-num {
+    font-family: var(--font-en);
+    font-size: 2rem; font-weight: 800; color: var(--primary);
+    display: block;
+  }
+  .stat-label { font-size: 0.85rem; color: var(--text-muted); font-weight: 500; }
+
+  /* Hero Visual */
+  .hero-visual {
+    position: relative; display: grid;
+    grid-template-columns: 1fr 1fr; grid-template-rows: auto auto;
+    gap: 16px;
+  }
+  .hero-img-main {
+    grid-column: 1 / 3; border-radius: var(--radius);
+    overflow: hidden; height: 300px;
+    background: linear-gradient(135deg, #c9a87c22, #5d443222);
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .hero-img-main img,
+  .hero-img-sm img {
+    width: 100%; height: 100%; object-fit: cover;
+    border-radius: var(--radius);
+  }
+  .hero-img-main svg { opacity: 0.4; }
+  .hero-img-sm {
+    border-radius: var(--radius-sm);
+    overflow: hidden; height: 160px;
+    background: linear-gradient(135deg, #e9e3dd, #c9a87c33);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .hero-img-sm svg { opacity: 0.35; }
+
+  /* Floating card */
+  .float-card {
+    position: absolute; bottom: -12px; right: -12px;
+    background: white; border-radius: var(--radius);
+    padding: 16px 20px; box-shadow: var(--shadow-lg);
+    display: flex; align-items: center; gap: 12px;
+    border: 1px solid var(--border); z-index: 2;
+  }
+  .float-card-icon {
+    width: 44px; height: 44px; border-radius: 10px;
+    background: var(--secondary); display: flex;
+    align-items: center; justify-content: center; font-size: 1.3rem;
+  }
+  .float-card-text strong { display: block; font-size: 0.9rem; font-weight: 700; color: var(--text); }
+  .float-card-text span { font-size: 0.78rem; color: var(--text-muted); }
+
+  /* ── SECTION SHARED ──────────────────────── */
+  .section { padding: 100px 5%; }
+  .section-alt { background: white; }
+
+  .section-header { text-align: center; margin-bottom: 64px; }
+  .section-tag {
+    display: inline-block; background: var(--secondary);
+    padding: 6px 18px; border-radius: 50px;
+    font-size: 0.82rem; font-weight: 700; color: var(--accent-dark);
+    letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 16px;
+  }
+  .section-header h2 {
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    font-weight: 800; color: var(--text); margin-bottom: 16px;
+  }
+  .section-header p {
+    font-size: 1rem; color: var(--text-muted); max-width: 520px;
+    margin: 0 auto; line-height: 1.8;
+  }
+
+  /* ── SERVICES ────────────────────────────── */
+  .services-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+  }
+  .service-card {
+    background: white; border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 36px 28px;
+    transition: all var(--transition); cursor: pointer;
+    position: relative; overflow: hidden;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, var(--primary)08 0%, transparent 60%);
+    opacity: 0; transition: opacity var(--transition);
+  }
+  .service-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: var(--accent); }
+  .service-card:hover::before { opacity: 1; }
+
+  .service-icon {
+    width: 60px; height: 60px; border-radius: 14px;
+    background: var(--secondary); display: flex;
+    align-items: center; justify-content: center;
+    font-size: 1.6rem; margin-bottom: 20px;
+  }
+  .service-card h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 10px; color: var(--text); }
+  .service-card p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.7; }
+
+  .service-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    color: var(--accent-dark); font-size: 0.88rem; font-weight: 600;
+    margin-top: 16px; cursor: pointer;
+    transition: gap var(--transition);
+    text-decoration: none;
+  }
+  .service-link:hover { gap: 10px; }
+
+  /* ── ABOUT ───────────────────────────────── */
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center;
+  }
+  .about-img {
+    border-radius: var(--radius); overflow: hidden;
+    height: 500px; background: linear-gradient(135deg, var(--secondary), var(--accent)33);
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .about-img-badge {
+    position: absolute; bottom: 24px; right: 24px;
+    background: var(--primary); color: white;
+    padding: 12px 20px; border-radius: var(--radius-sm);
+    text-align: center;
+  }
+  .about-img-badge strong { display: block; font-family: var(--font-en); font-size: 2rem; font-weight: 800; }
+  .about-img-badge span { font-size: 0.82rem; opacity: 0.8; }
+
+  .about-content .section-tag { margin-bottom: 12px; }
+  .about-content h2 { font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 800; margin-bottom: 20px; }
+  .about-content p { color: var(--text-muted); line-height: 1.9; margin-bottom: 16px; font-size: 0.97rem; }
+
+  .about-features { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 32px; }
+  .about-feat {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 16px; border-radius: var(--radius-sm);
+    background: var(--secondary);
+  }
+  .feat-icon { font-size: 1.3rem; flex-shrink: 0; margin-top: 2px; }
+  .about-feat strong { display: block; font-size: 0.9rem; font-weight: 700; margin-bottom: 4px; }
+  .about-feat span { font-size: 0.82rem; color: var(--text-muted); line-height: 1.5; }
+
+  /* ── PORTFOLIO ───────────────────────────── */
+  .portfolio-filters {
+    display: flex; gap: 8px; justify-content: center;
+    flex-wrap: wrap; margin-bottom: 40px;
+  }
+  .filter-btn {
+    background: var(--secondary); border: 1px solid var(--border);
+    padding: 8px 20px; border-radius: 50px;
+    font-size: 0.88rem; font-weight: 600; color: var(--text-muted);
+    cursor: pointer; font-family: inherit;
+    transition: all var(--transition);
+  }
+  .filter-btn.active, .filter-btn:hover {
+    background: var(--primary); color: white; border-color: var(--primary);
+  }
+
+  .portfolio-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .portfolio-item {
+    border-radius: var(--radius); overflow: hidden;
+    position: relative; cursor: pointer;
+    box-shadow: var(--shadow);
+    transition: all var(--transition);
+  }
+  .portfolio-item:nth-child(2) { grid-row: span 2; }
+  .portfolio-item:hover { transform: scale(1.02); box-shadow: var(--shadow-lg); }
+
+  .portfolio-thumb {
+    height: 220px; background: linear-gradient(135deg, var(--secondary) 0%, var(--accent)44 100%);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .portfolio-item:nth-child(2) .portfolio-thumb { height: 460px; }
+
+  .portfolio-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(62,43,30,0.85) 0%, transparent 60%);
+    opacity: 0; transition: opacity var(--transition);
+    display: flex; flex-direction: column;
+    justify-content: flex-end; padding: 20px;
+  }
+  .portfolio-item:hover .portfolio-overlay { opacity: 1; }
+  .portfolio-overlay h3 { color: white; font-size: 1.05rem; font-weight: 700; margin-bottom: 4px; }
+  .portfolio-overlay span { color: rgba(255,255,255,0.7); font-size: 0.82rem; }
+
+  /* ── PROCESS ─────────────────────────────── */
+  .process-steps {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 24px; position: relative;
+  }
+  .process-steps::before {
+    content: '';
+    position: absolute; top: 40px; left: 12%; right: 12%;
+    height: 2px; background: linear-gradient(to right, var(--accent), var(--primary));
+    z-index: 0;
+  }
+  .step-card {
+    background: white; border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 28px 20px;
+    text-align: center; position: relative; z-index: 1;
+    transition: all var(--transition);
+  }
+  .step-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+
+  .step-num {
+    width: 56px; height: 56px; border-radius: 50%;
+    background: var(--primary); color: white;
+    font-family: var(--font-en); font-size: 1.1rem; font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 20px; box-shadow: 0 4px 16px rgba(93,68,50,0.3);
+  }
+  .step-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 8px; }
+  .step-card p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; }
+
+  /* ── TESTIMONIALS ────────────────────────── */
+  .testimonials-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+  }
+  .testimonial-card {
+    background: white; border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 32px 28px;
+    transition: all var(--transition);
+  }
+  .testimonial-card:hover { box-shadow: var(--shadow); transform: translateY(-3px); }
+
+  .stars { color: var(--accent); font-size: 1rem; margin-bottom: 16px; letter-spacing: 2px; }
+  .testimonial-text {
+    font-size: 0.95rem; color: var(--text-muted);
+    line-height: 1.8; margin-bottom: 24px;
+    font-style: italic;
+  }
+  .testimonial-author { display: flex; align-items: center; gap: 12px; }
+  .author-avatar {
+    width: 46px; height: 46px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--primary));
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-weight: 700; font-size: 1rem;
+    font-family: var(--font-ar); flex-shrink: 0;
+  }
+  .author-name { font-weight: 700; font-size: 0.9rem; }
+  .author-role { font-size: 0.8rem; color: var(--text-muted); }
+
+  /* ── CONTACT ─────────────────────────────── */
+  .contact-grid {
+    display: grid; grid-template-columns: 1fr 1.5fr; gap: 60px; align-items: start;
+  }
+  .contact-info { padding: 40px 0; }
+  .contact-info h2 { font-size: 2rem; font-weight: 800; margin-bottom: 16px; }
+  .contact-info p { color: var(--text-muted); line-height: 1.8; margin-bottom: 40px; }
+
+  .contact-items { display: flex; flex-direction: column; gap: 20px; }
+  .contact-item {
+    display: flex; align-items: flex-start; gap: 16px;
+    padding: 20px; background: white;
+    border: 1px solid var(--border); border-radius: var(--radius-sm);
+    transition: all var(--transition);
+  }
+  .contact-item:hover { box-shadow: var(--shadow); border-color: var(--accent); }
+  .contact-item-icon {
+    width: 44px; height: 44px; border-radius: 10px;
+    background: var(--secondary); display: flex;
+    align-items: center; justify-content: center;
+    font-size: 1.2rem; flex-shrink: 0;
+  }
+  .contact-item strong { display: block; font-size: 0.88rem; font-weight: 700; margin-bottom: 4px; }
+  .contact-item span { font-size: 0.85rem; color: var(--text-muted); }
+
+  /* Form */
+  .contact-form {
+    background: white; border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 40px;
+  }
+  .contact-form h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: 28px; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+  .form-group { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+  .form-group label { font-size: 0.88rem; font-weight: 600; color: var(--text); }
+
+  .form-control {
+    border: 1.5px solid var(--border); border-radius: var(--radius-sm);
+    padding: 12px 16px; font-size: 0.95rem;
+    font-family: inherit; color: var(--text);
+    background: var(--surface); outline: none;
+    transition: border-color var(--transition);
+    width: 100%;
+  }
+  .form-control:focus { border-color: var(--primary); background: white; }
+  textarea.form-control { resize: vertical; min-height: 120px; }
+
+  .form-select {
+    border: 1.5px solid var(--border); border-radius: var(--radius-sm);
+    padding: 12px 16px; font-size: 0.95rem;
+    font-family: inherit; color: var(--text);
+    background: var(--surface); outline: none;
+    transition: border-color var(--transition); width: 100%;
+    cursor: pointer; appearance: none;
+  }
+  .form-select:focus { border-color: var(--primary); background: white; }
+
+  .submit-btn {
+    width: 100%; padding: 14px;
+    background: var(--primary); color: white;
+    border: none; border-radius: var(--radius-sm);
+    font-size: 1rem; font-weight: 700;
+    font-family: inherit; cursor: pointer;
+    transition: all var(--transition);
+  }
+  .submit-btn:hover { background: var(--primary-light); transform: translateY(-2px); box-shadow: var(--shadow); }
+
+  /* ── FOOTER ──────────────────────────────── */
+  footer {
+    background: var(--text); color: var(--secondary);
+    padding: 72px 5% 32px;
+  }
+  .footer-grid {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px; margin-bottom: 56px;
+  }
+  .footer-brand .logo {
+    font-family: var(--font-en); font-size: 2rem;
+    font-weight: 800; color: var(--accent); margin-bottom: 16px;
+    display: block;
+  }
+  .footer-brand p { font-size: 0.9rem; color: rgba(233,227,221,0.6); line-height: 1.8; margin-bottom: 24px; }
+
+  .social-links { display: flex; gap: 10px; }
+  .social-link {
+    width: 38px; height: 38px; border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.15);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; cursor: pointer;
+    transition: all var(--transition); text-decoration: none;
+    color: var(--secondary);
+  }
+  .social-link:hover { background: var(--accent); border-color: var(--accent); color: white; }
+
+  .footer-col h4 {
+    font-size: 0.9rem; font-weight: 700;
+    color: white; margin-bottom: 20px;
+    position: relative; padding-bottom: 12px;
+  }
+  .footer-col h4::after {
+    content: ''; position: absolute;
+    bottom: 0; right: 0; width: 24px; height: 2px;
+    background: var(--accent);
+  }
+  body.en .footer-col h4::after { right: auto; left: 0; }
+
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-links a {
+    color: rgba(233,227,221,0.6); font-size: 0.88rem;
+    text-decoration: none; cursor: pointer;
+    transition: color var(--transition);
+  }
+  .footer-links a:hover { color: var(--accent); }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 28px; text-align: center;
+    font-size: 0.82rem; color: rgba(233,227,221,0.4);
+  }
+
+  /* ── PORTFOLIO PAGE ──────────────────────── */
+  .portfolio-full .section-header { margin-bottom: 40px; }
+  .portfolio-masonry {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .port-card {
+    background: white; border: 1px solid var(--border);
+    border-radius: var(--radius); overflow: hidden;
+    transition: all var(--transition);
+    cursor: pointer;
+  }
+  .port-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+  .port-thumb {
+    height: 220px;
+    background: linear-gradient(135deg, var(--secondary), var(--accent)44);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden; position: relative;
+  }
+  .port-thumb-icon { font-size: 3rem; opacity: 0.4; }
+  .port-category {
+    position: absolute; top: 12px; right: 12px;
+    background: var(--primary); color: white;
+    font-size: 0.75rem; font-weight: 700;
+    padding: 4px 12px; border-radius: 50px;
+  }
+  body.en .port-category { right: auto; left: 12px; }
+  .port-info { padding: 20px; }
+  .port-info h3 { font-size: 1rem; font-weight: 700; margin-bottom: 6px; }
+  .port-info p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; }
+  .port-meta {
+    display: flex; gap: 16px; margin-top: 14px;
+    padding-top: 14px; border-top: 1px solid var(--border);
+    font-size: 0.8rem; color: var(--text-muted);
+  }
+  .port-meta span { display: flex; align-items: center; gap: 4px; }
+
+  /* ── ABOUT PAGE ──────────────────────────── */
+  .team-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
+  }
+  .team-card {
+    background: white; border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 28px 20px;
+    text-align: center; transition: all var(--transition);
+  }
+  .team-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+  .team-avatar {
+    width: 80px; height: 80px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--primary));
+    margin: 0 auto 16px; display: flex; align-items: center;
+    justify-content: center; font-size: 1.8rem; color: white; font-weight: 800;
+    font-family: var(--font-ar);
+  }
+  .team-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 4px; }
+  .team-card span { font-size: 0.82rem; color: var(--accent-dark); font-weight: 600; }
+  .team-card p { font-size: 0.82rem; color: var(--text-muted); margin-top: 8px; line-height: 1.6; }
+
+  .values-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+  }
+  .value-card {
+    background: white; border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 32px 24px;
+    transition: all var(--transition);
+  }
+  .value-card:hover { box-shadow: var(--shadow); border-color: var(--accent); }
+  .value-icon { font-size: 2rem; margin-bottom: 16px; }
+  .value-card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 10px; }
+  .value-card p { font-size: 0.88rem; color: var(--text-muted); line-height: 1.7; }
+
+  /* ── CTA STRIP ───────────────────────────── */
+  .cta-strip {
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    padding: 80px 5%; text-align: center; color: white;
+  }
+  .cta-strip h2 { font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 800; margin-bottom: 12px; }
+  .cta-strip p { font-size: 1rem; opacity: 0.8; margin-bottom: 32px; }
+  .cta-strip .btn-primary {
+    background: var(--accent); color: var(--text);
+  }
+  .cta-strip .btn-primary:hover { background: var(--accent-dark); color: white; }
+
+  /* ── SCROLL ANIMATIONS ───────────────────── */
+  .fade-up { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── MOBILE MENU ─────────────────────────── */
+  .mobile-menu {
+    display: none; position: fixed; inset: 72px 0 0 0;
+    background: rgba(249,247,245,0.98); backdrop-filter: blur(14px);
+    z-index: 999; flex-direction: column;
+    padding: 32px 5%; gap: 8px;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    text-decoration: none; color: var(--text); font-size: 1.1rem;
+    font-weight: 600; padding: 16px; border-radius: var(--radius-sm);
+    border-bottom: 1px solid var(--border); cursor: pointer;
+    transition: background var(--transition);
+  }
+  .mobile-menu a:hover { background: var(--secondary); }
+
+  /* ── ROOM VISUALIZER ─────────────────────── */
+  .visualizer-section { background: var(--secondary); padding: 100px 5%; }
+  .visualizer-wrap {
+    max-width: 900px; margin: 0 auto;
+    background: white; border: 1px solid var(--border);
+    border-radius: var(--radius); overflow: hidden;
+  }
+  .visualizer-header { padding: 28px 32px; border-bottom: 1px solid var(--border); }
+  .visualizer-header h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 4px; }
+  .visualizer-header p { font-size: 0.85rem; color: var(--text-muted); }
+
+  .style-options {
+    display: flex; gap: 10px; padding: 20px 32px;
+    border-bottom: 1px solid var(--border); flex-wrap: wrap;
+  }
+  .style-chip {
+    border: 1.5px solid var(--border); background: var(--surface);
+    padding: 8px 18px; border-radius: 50px;
+    font-size: 0.85rem; font-weight: 600; color: var(--text-muted);
+    cursor: pointer; font-family: inherit;
+    transition: all var(--transition);
+  }
+  .style-chip.selected { background: var(--primary); color: white; border-color: var(--primary); }
+
+  .visualizer-canvas {
+    height: 300px; margin: 20px 32px; border-radius: var(--radius-sm);
+    overflow: hidden; position: relative;
+    border: 1px solid var(--border);
+    background: linear-gradient(135deg, #f5ede4, #e8d9c5);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .room-scene { width: 100%; height: 100%; position: relative; }
+
+  .visualizer-controls { padding: 20px 32px 28px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .ctrl-group { display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 140px; }
+  .ctrl-group label { font-size: 0.8rem; font-weight: 600; color: var(--text-muted); }
+  .ctrl-group input[type="color"] {
+    width: 100%; height: 36px; border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm); cursor: pointer; padding: 2px;
+    background: white;
+  }
+  .ctrl-group input[type="range"] { width: 100%; accent-color: var(--primary); }
+
+  /* ── RESPONSIVE: TABLET (≤1024px) ───────── */
+  @media (max-width: 1024px) {
+    .hero { grid-template-columns: 1fr; gap: 32px; padding: 48px 5% 48px; }
+    .hero-visual { order: -1; grid-template-columns: 1fr 1fr; }
+    .hero-img-main { height: 240px; }
+    .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    .services-grid { grid-template-columns: repeat(2, 1fr); }
+    .process-steps { grid-template-columns: repeat(2, 1fr); }
+    .process-steps::before { display: none; }
+    .testimonials-grid { grid-template-columns: repeat(2, 1fr); }
+    .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
+    .portfolio-masonry { grid-template-columns: repeat(2, 1fr); }
+    .team-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+    .contact-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ── RESPONSIVE: MOBILE (≤768px) ─────────── */
+  @media (max-width: 768px) {
+    /* Navbar */
+    nav { padding: 0 4%; height: 64px; }
+    .nav-links, .nav-cta { display: none; }
+    .hamburger { display: flex; }
+    .nav-logo { font-size: 1.6rem; }
+    .lang-btn { padding: 7px 14px; font-size: 0.8rem; }
+
+    /* Mobile menu */
+    .mobile-menu { inset: 64px 0 0 0; padding: 20px 4%; overflow-y: auto; }
+    .mobile-menu a { font-size: 1rem; padding: 14px 12px; }
+
+    /* Pages */
+    .page { padding-top: 64px; }
+
+    /* Hero */
+    .hero {
+      grid-template-columns: 1fr;
+      padding: 32px 4% 48px;
+      gap: 28px; min-height: auto;
+      text-align: center;
+    }
+    .hero-text { order: 2; }
+    .hero-visual { order: 1; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .hero-img-main { height: 180px; grid-column: 1 / 3; }
+    .hero-img-sm { height: 110px; }
+    .float-card {
+      position: relative; bottom: auto; right: auto;
+      margin-top: 10px; grid-column: 1 / 3;
+      justify-content: center;
+    }
+    .hero h1 { font-size: clamp(1.7rem, 6vw, 2.4rem); }
+    .hero p { font-size: 0.95rem; margin-bottom: 28px; }
+    .hero-btns {
+      justify-content: center; flex-direction: column;
+      align-items: center; gap: 12px;
+    }
+    .hero-btns .btn-primary,
+    .hero-btns .btn-outline { width: 100%; max-width: 320px; text-align: center; }
+    .hero-stats {
+      justify-content: center; gap: 24px;
+      margin-top: 36px; padding-top: 28px;
+      flex-wrap: wrap;
+    }
+    .stat-num { font-size: 1.6rem; }
+    .stat-label { font-size: 0.8rem; }
+    .hero-badge { font-size: 0.78rem; }
+
+    /* Sections */
+    .section { padding: 60px 4%; }
+    .visualizer-section { padding: 60px 4%; }
+    .cta-strip { padding: 56px 4%; }
+    .cta-strip h2 { font-size: 1.5rem; }
+    .cta-strip p { font-size: 0.9rem; margin-bottom: 24px; }
+
+    /* Section headers */
+    .section-header { margin-bottom: 40px; }
+    .section-header h2 { font-size: 1.6rem; }
+    .section-header p { font-size: 0.9rem; }
+
+    /* Grids → single column */
+    .services-grid,
+    .portfolio-grid,
+    .portfolio-masonry,
+    .testimonials-grid,
+    .values-grid,
+    .process-steps,
+    .footer-grid { grid-template-columns: 1fr; }
+
+    /* Team → 2 columns on mobile */
+    .team-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .team-card { padding: 20px 14px; }
+    .team-avatar { width: 60px; height: 60px; font-size: 1.4rem; }
+
+    /* Service cards */
+    .service-card { padding: 24px 20px; }
+
+    /* Process steps */
+    .step-card { padding: 22px 16px; }
+    .step-num { width: 48px; height: 48px; font-size: 1rem; margin-bottom: 14px; }
+
+    /* About */
+    .about-features { grid-template-columns: 1fr; gap: 12px; }
+    .about-img { height: 260px; }
+    .about-img-badge { padding: 10px 14px; }
+    .about-img-badge strong { font-size: 1.6rem; }
+    .about-content h2 { font-size: 1.5rem; }
+    .about-content p { font-size: 0.9rem; }
+
+    /* Portfolio */
+    .portfolio-item:nth-child(2) { grid-row: unset; }
+    .portfolio-item:nth-child(2) .portfolio-thumb { height: 200px; }
+    .portfolio-thumb { height: 200px; }
+    .portfolio-filters { gap: 6px; }
+    .filter-btn { padding: 7px 14px; font-size: 0.82rem; }
+    .port-thumb { height: 180px; }
+    .port-info { padding: 16px; }
+    .port-info h3 { font-size: 0.95rem; }
+    .port-info p { font-size: 0.82rem; }
+    .port-meta { gap: 10px; font-size: 0.75rem; }
+
+    /* Testimonials */
+    .testimonial-card { padding: 24px 20px; }
+    .testimonial-text { font-size: 0.88rem; }
+
+    /* Contact */
+    .contact-grid { grid-template-columns: 1fr; gap: 32px; }
+    .contact-info { padding: 0; }
+    .contact-info h2 { font-size: 1.5rem; }
+    .contact-form { padding: 24px 16px; }
+    .form-row { grid-template-columns: 1fr; gap: 0; }
+
+    /* Visualizer */
+    .visualizer-header { padding: 20px 16px; }
+    .style-options { padding: 14px 16px; gap: 8px; }
+    .style-chip { padding: 6px 14px; font-size: 0.8rem; }
+    .visualizer-canvas { height: 220px; margin: 14px 16px; }
+    .visualizer-controls { padding: 14px 16px 20px; gap: 10px; }
+    .ctrl-group { min-width: calc(50% - 5px); flex: unset; }
+    .ctrl-group input[type="color"] { height: 40px; }
+
+    /* Footer */
+    footer { padding: 48px 4% 24px; }
+    .footer-grid { gap: 28px; margin-bottom: 36px; }
+    .footer-brand .logo { font-size: 1.6rem; }
+    .footer-brand p { font-size: 0.85rem; margin-bottom: 16px; }
+    .footer-col h4 { font-size: 0.88rem; margin-bottom: 14px; }
+    .footer-links a { font-size: 0.85rem; }
+    .footer-bottom { font-size: 0.78rem; padding-top: 20px; }
+
+    /* Buttons */
+    .btn-primary, .btn-outline { padding: 12px 24px; font-size: 0.95rem; }
+    .submit-btn { padding: 13px; font-size: 0.95rem; }
+  }
+
+  /* ── RESPONSIVE: SMALL MOBILE (≤400px) ───── */
+  @media (max-width: 400px) {
+    nav { padding: 0 3%; }
+    .hero { padding: 24px 3% 40px; }
+    .section { padding: 48px 3%; }
+    .cta-strip { padding: 48px 3%; }
+    footer { padding: 40px 3% 20px; }
+    .hero h1 { font-size: 1.5rem; }
+    .team-grid { grid-template-columns: 1fr; }
+    .hero-visual { grid-template-columns: 1fr; }
+    .hero-img-main { grid-column: 1; height: 180px; }
+    .hero-img-sm { display: none; }
+    .float-card { grid-column: 1; }
+    .stat-num { font-size: 1.4rem; }
+    .hero-stats { gap: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a class="nav-logo" onclick="showPage('home')">B<span>EN</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a onclick="showPage('home')" class="active" id="nav-home">الرئيسية</a></li>
+    <li><a onclick="showPage('about')" id="nav-about">من نحن</a></li>
+    <li><a onclick="showPage('services')" id="nav-services">خدماتنا</a></li>
+    <li><a onclick="showPage('portfolio')" id="nav-portfolio">أعمالنا</a></li>
+    <li><a onclick="showPage('contact')" id="nav-contact">تواصل معنا</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="lang-btn" onclick="toggleLang()" id="langBtn">EN</button>
+    <button class="nav-cta" onclick="showPage('contact')" id="ctaBtn">احجز استشارة</button>
+  </div>
+  <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a onclick="showPage('home');toggleMenu()" id="mm-home">الرئيسية</a>
+  <a onclick="showPage('about');toggleMenu()" id="mm-about">من نحن</a>
+  <a onclick="showPage('services');toggleMenu()" id="mm-services">خدماتنا</a>
+  <a onclick="showPage('portfolio');toggleMenu()" id="mm-portfolio">أعمالنا</a>
+  <a onclick="showPage('contact');toggleMenu()" id="mm-contact">تواصل معنا</a>
+  <button class="nav-cta" style="margin-top:12px;border-radius:12px;padding:14px;font-size:1rem;" onclick="showPage('contact');toggleMenu()" id="mm-cta">احجز استشارة</button>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- PAGE: HOME                                  -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="page active" id="page-home">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-text fade-up">
+      <div class="hero-badge" id="hero-badge">شركة رائدة في التصميم الداخلي</div>
+      <h1 id="hero-title">نحوّل مساحاتك إلى <em>تحف فنية</em> تلهم</h1>
+      <p id="hero-desc">نقدم حلولاً هندسية ومعمارية متكاملة تجمع بين الجمال الفني والوظيفة العملية، لنخلق بيئات تعكس شخصيتك وتلبي احتياجاتك.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="showPage('portfolio')" id="hero-cta1">اكتشف أعمالنا</button>
+        <button class="btn-outline" onclick="showPage('contact')" id="hero-cta2">احجز استشارة مجانية</button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-num">+150</span>
+          <span class="stat-label" id="stat1">مشروع منجز</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">+12</span>
+          <span class="stat-label" id="stat2">سنة خبرة</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">+98%</span>
+          <span class="stat-label" id="stat3">رضا العملاء</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual fade-up">
+      <div class="hero-img-main">
+        <svg width="180" height="180" viewBox="0 0 180 180" fill="none">
+          <rect x="20" y="60" width="140" height="90" rx="4" stroke="#5D4432" stroke-width="2.5"/>
+          <rect x="40" y="80" width="40" height="50" rx="2" fill="#C9A87C" opacity="0.6"/>
+          <rect x="100" y="90" width="40" height="40" rx="2" fill="#5D4432" opacity="0.3"/>
+          <line x1="20" y1="150" x2="160" y2="150" stroke="#5D4432" stroke-width="2"/>
+          <rect x="70" y="130" width="30" height="20" rx="2" fill="#5D4432" opacity="0.5"/>
+          <circle cx="90" cy="40" r="18" stroke="#C9A87C" stroke-width="2" fill="none"/>
+          <line x1="90" y1="22" x2="90" y2="60" stroke="#C9A87C" stroke-width="2"/>
+        </svg>
+      </div>
+      <div class="hero-img-sm">
+        <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+          <rect x="10" y="10" width="60" height="60" rx="4" stroke="#C9A87C" stroke-width="2"/>
+          <line x1="10" y1="30" x2="70" y2="30" stroke="#5D4432" stroke-width="1.5" opacity="0.4"/>
+          <circle cx="40" cy="50" r="10" fill="#5D4432" opacity="0.2"/>
+        </svg>
+      </div>
+      <div class="hero-img-sm">
+        <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+          <polygon points="40,10 70,70 10,70" stroke="#C9A87C" stroke-width="2" fill="none"/>
+          <circle cx="40" cy="50" r="8" fill="#C9A87C" opacity="0.3"/>
+        </svg>
+      </div>
+      <div class="float-card">
+        <div class="float-card-icon">🏆</div>
+        <div class="float-card-text">
+          <strong id="float-text">أفضل شركة تصميم</strong>
+          <span id="float-sub">جائزة 2024</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES PREVIEW -->
+  <section class="section section-alt">
+    <div class="section-header fade-up">
+      <div class="section-tag" id="s-tag1">خدماتنا</div>
+      <h2 id="s-title1">ماذا نقدم لك؟</h2>
+      <p id="s-desc1">نوفر طيفاً متكاملاً من الخدمات الهندسية والتصميمية لكل نوع من المشاريع</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card fade-up" style="--delay:0.1s">
+        <div class="service-icon">🏠</div>
+        <h3 id="svc1-title">التصميم الداخلي السكني</h3>
+        <p id="svc1-desc">نصمم منازل وشققاً تعكس ذوقك وتوفر الراحة والأناقة في كل زاوية.</p>
+        <a class="service-link" onclick="showPage('services')">اكتشف المزيد ←</a>
+      </div>
+      <div class="service-card fade-up" style="--delay:0.2s">
+        <div class="service-icon">🏢</div>
+        <h3 id="svc2-title">تصميم المكاتب والمساحات التجارية</h3>
+        <p id="svc2-desc">نبني بيئات عمل تحفز الإبداع وتعكس هوية شركتك بشكل احترافي.</p>
+        <a class="service-link" onclick="showPage('services')">اكتشف المزيد ←</a>
+      </div>
+      <div class="service-card fade-up" style="--delay:0.3s">
+        <div class="service-icon">📐</div>
+        <h3 id="svc3-title">الرفع المعماري والتخطيط</h3>
+        <p id="svc3-desc">نضع المخططات الهندسية الدقيقة التي تضمن تنفيذاً مثالياً للمشروع.</p>
+        <a class="service-link" onclick="showPage('services')">اكتشف المزيد ←</a>
+      </div>
+      <div class="service-card fade-up" style="--delay:0.4s">
+        <div class="service-icon">🎨</div>
+        <h3 id="svc4-title">الاستشارات اللونية والمواد</h3>
+        <p id="svc4-desc">نساعدك في اختيار الألوان والمواد والأقمشة التي تنسجم مع رؤيتك.</p>
+        <a class="service-link" onclick="showPage('services')">اكتشف المزيد ←</a>
+      </div>
+      <div class="service-card fade-up" style="--delay:0.5s">
+        <div class="service-icon">🌿</div>
+        <h3 id="svc5-title">التصميم المستدام والأخضر</h3>
+        <p id="svc5-desc">حلول تصميمية صديقة للبيئة توفر الطاقة وتحافظ على كوكبنا.</p>
+        <a class="service-link" onclick="showPage('services')">اكتشف المزيد ←</a>
+      </div>
+      <div class="service-card fade-up" style="--delay:0.6s">
+        <div class="service-icon">🔧</div>
+        <h3 id="svc6-title">الإشراف على التنفيذ</h3>
+        <p id="svc6-desc">نشرف على كل مرحلة تنفيذ المشروع لضمان جودة العمل وفق المواصفات.</p>
+        <a class="service-link" onclick="showPage('services')">اكتشف المزيد ←</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS STEPS -->
+  <section class="section">
+    <div class="section-header fade-up">
+      <div class="section-tag" id="proc-tag">منهجيتنا</div>
+      <h2 id="proc-title">كيف نعمل معك؟</h2>
+      <p id="proc-desc">عملية مدروسة ومنهجية تضمن تحقيق رؤيتك بأعلى مستويات الجودة</p>
+    </div>
+    <div class="process-steps">
+      <div class="step-card fade-up">
+        <div class="step-num">01</div>
+        <h3 id="step1-t">الاستشارة الأولية</h3>
+        <p id="step1-d">نلتقي بك لفهم احتياجاتك وتطلعاتك وميزانيتك بشكل كامل.</p>
+      </div>
+      <div class="step-card fade-up">
+        <div class="step-num">02</div>
+        <h3 id="step2-t">التصميم والتخطيط</h3>
+        <p id="step2-d">نضع مفهوماً تصميمياً متكاملاً مع مخططات ثلاثية الأبعاد.</p>
+      </div>
+      <div class="step-card fade-up">
+        <div class="step-num">03</div>
+        <h3 id="step3-t">الاعتماد والتعديل</h3>
+        <p id="step3-d">نراجع التصاميم معك ونجري التعديلات حتى تحصل على الكمال.</p>
+      </div>
+      <div class="step-card fade-up">
+        <div class="step-num">04</div>
+        <h3 id="step4-t">التنفيذ والتسليم</h3>
+        <p id="step4-d">ننفذ المشروع بأعلى معايير الجودة ونسلمه في الوقت المحدد.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO PREVIEW -->
+  <section class="section section-alt">
+    <div class="section-header fade-up">
+      <div class="section-tag" id="port-tag">أعمالنا</div>
+      <h2 id="port-title">مشاريع مختارة</h2>
+      <p id="port-desc">نماذج من أحدث مشاريعنا في مجال التصميم الداخلي والهندسة</p>
+    </div>
+    <div class="portfolio-grid fade-up">
+      <div class="portfolio-item" onclick="showPage('portfolio')">
+        <div class="portfolio-thumb">
+          <svg width="80" height="80" viewBox="0 0 80 80" fill="none" opacity="0.35">
+            <rect x="10" y="20" width="60" height="45" rx="3" stroke="#5D4432" stroke-width="2"/>
+            <rect x="20" y="35" width="15" height="20" fill="#C9A87C"/>
+            <rect x="45" y="40" width="15" height="15" fill="#5D4432" opacity="0.5"/>
+          </svg>
+        </div>
+        <div class="portfolio-overlay">
+          <h3 id="p1-t">فيلا النخيل</h3>
+          <span id="p1-c">تصميم سكني راقي</span>
+        </div>
+      </div>
+      <div class="portfolio-item" onclick="showPage('portfolio')">
+        <div class="portfolio-thumb" style="background: linear-gradient(135deg, #d4c5b5, #b8a08044);">
+          <svg width="80" height="80" viewBox="0 0 80 80" fill="none" opacity="0.35">
+            <rect x="5" y="10" width="70" height="60" rx="3" stroke="#5D4432" stroke-width="2"/>
+            <line x1="5" y1="25" x2="75" y2="25" stroke="#C9A87C" stroke-width="1.5"/>
+            <rect x="15" y="35" width="20" height="25" fill="#5D4432" opacity="0.3"/>
+            <rect x="45" y="35" width="20" height="25" fill="#C9A87C" opacity="0.4"/>
+          </svg>
+        </div>
+        <div class="portfolio-overlay">
+          <h3 id="p2-t">مكتب الفجر للأعمال</h3>
+          <span id="p2-c">فضاء مكتبي احترافي</span>
+        </div>
+      </div>
+      <div class="portfolio-item" onclick="showPage('portfolio')">
+        <div class="portfolio-thumb" style="background: linear-gradient(135deg, #c5d4c0, #8a9a8044);">
+          <svg width="80" height="80" viewBox="0 0 80 80" fill="none" opacity="0.35">
+            <circle cx="40" cy="40" r="28" stroke="#5D4432" stroke-width="2"/>
+            <circle cx="40" cy="40" r="16" fill="#C9A87C" opacity="0.3"/>
+            <line x1="40" y1="12" x2="40" y2="68" stroke="#5D4432" stroke-width="1.5"/>
+            <line x1="12" y1="40" x2="68" y2="40" stroke="#5D4432" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div class="portfolio-overlay">
+          <h3 id="p3-t">مطعم الأصالة</h3>
+          <span id="p3-c">تصميم مطعم فاخر</span>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:40px">
+      <button class="btn-primary" onclick="showPage('portfolio')" id="see-all-btn">عرض جميع المشاريع</button>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="section">
+    <div class="section-header fade-up">
+      <div class="section-tag" id="test-tag">آراء عملائنا</div>
+      <h2 id="test-title">ماذا يقولون عنا؟</h2>
+      <p id="test-desc">رضا عملائنا هو أكبر جائزة نحصل عليها</p>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card fade-up">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text" id="t1">"تجربة استثنائية من البداية للنهاية. الفريق فهم رؤيتي تماماً وأنجز المشروع بجودة تفوق التوقعات. أنصح الجميع بالتعامل مع BEN."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">أ</div>
+          <div>
+            <div class="author-name" id="t1-n">أحمد الزهراني</div>
+            <div class="author-role" id="t1-r">مالك فيلا سكنية</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card fade-up">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text" id="t2">"حولوا مكتبنا الباهت إلى مساحة تلهم الفريق يومياً. الاحترافية والالتزام بالمواعيد ميزهم عن غيرهم."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">س</div>
+          <div>
+            <div class="author-name" id="t2-n">سارة المحمدي</div>
+            <div class="author-role" id="t2-r">مديرة تنفيذية</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card fade-up">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text" id="t3">"المشروع تجاوز كل توقعاتي! استخدموا مواد عالية الجودة وقدموا اقتراحات إبداعية لم أفكر فيها. النتيجة مذهلة."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">خ</div>
+          <div>
+            <div class="author-name" id="t3-n">خالد العمري</div>
+            <div class="author-role" id="t3-r">صاحب مطعم</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA STRIP -->
+  <div class="cta-strip fade-up">
+    <h2 id="cta-h">هل أنت مستعد لتحويل مساحتك؟</h2>
+    <p id="cta-p">تواصل معنا اليوم واحصل على استشارة مجانية مع خبرائنا</p>
+    <button class="btn-primary" onclick="showPage('contact')" id="cta-main-btn">ابدأ مشروعك الآن</button>
+  </div>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="logo">BEN</span>
+        <p id="footer-desc">شركة رائدة في مجال الهندسة والتصميم الداخلي، نحوّل المساحات إلى تجارب إنسانية فريدة.</p>
+        <div class="social-links">
+          <a class="social-link" href="#">𝕏</a>
+          <a class="social-link" href="#">in</a>
+          <a class="social-link" href="#">📸</a>
+          <a class="social-link" href="#">▶</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4 id="f-link1-h">روابط سريعة</h4>
+        <ul class="footer-links">
+          <li><a onclick="showPage('home')" id="fl1">الرئيسية</a></li>
+          <li><a onclick="showPage('about')" id="fl2">من نحن</a></li>
+          <li><a onclick="showPage('services')" id="fl3">خدماتنا</a></li>
+          <li><a onclick="showPage('portfolio')" id="fl4">أعمالنا</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 id="f-link2-h">خدماتنا</h4>
+        <ul class="footer-links">
+          <li><a id="fs1">التصميم السكني</a></li>
+          <li><a id="fs2">التصميم التجاري</a></li>
+          <li><a id="fs3">الرفع المعماري</a></li>
+          <li><a id="fs4">الإشراف على التنفيذ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 id="f-link3-h">تواصل معنا</h4>
+        <ul class="footer-links">
+          <li><a>📞 +966 50 000 0000</a></li>
+          <li><a>✉️ hello@ben-design.com</a></li>
+          <li><a id="f-addr">📍 الرياض، المملكة العربية السعودية</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom" id="footer-copy">
+      © 2024 BEN – جميع الحقوق محفوظة
+    </div>
+  </footer>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- PAGE: ABOUT                                 -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="page" id="page-about">
+  <section class="section">
+    <div class="about-grid">
+      <div class="about-img fade-up">
+        <svg width="160" height="160" viewBox="0 0 160 160" fill="none" opacity="0.3">
+          <rect x="20" y="40" width="120" height="90" rx="6" stroke="#5D4432" stroke-width="2.5"/>
+          <rect x="40" y="65" width="35" height="45" rx="3" fill="#C9A87C"/>
+          <rect x="90" y="75" width="30" height="35" rx="3" fill="#5D4432" opacity="0.5"/>
+          <line x1="20" y1="130" x2="140" y2="130" stroke="#5D4432" stroke-width="2"/>
+          <circle cx="80" cy="25" r="14" stroke="#C9A87C" stroke-width="2" fill="none"/>
+        </svg>
+        <div class="about-img-badge">
+          <strong>12+</strong>
+          <span id="badge-txt">سنة خبرة</span>
+        </div>
+      </div>
+      <div class="about-content fade-up">
+        <div class="section-tag" id="abt-tag">قصتنا</div>
+        <h2 id="abt-title">نبني المساحات، نصنع الذكريات</h2>
+        <p id="abt-p1">تأسست BEN عام 2012 على يد مجموعة من المهندسين والمصممين الشغوفين بفن التصميم الداخلي، بهدف تقديم حلول هندسية تجمع بين الأصالة والحداثة.</p>
+        <p id="abt-p2">على مدار أكثر من 12 عاماً، نفذنا أكثر من 150 مشروعاً متنوعاً في القطاعين السكني والتجاري، وبنينا سمعة راسخة على أسس الجودة والالتزام والإبداع.</p>
+        <div class="about-features">
+          <div class="about-feat">
+            <div class="feat-icon">🏅</div>
+            <div>
+              <strong id="feat1-t">فريق متخصص</strong>
+              <span id="feat1-d">أكثر من 25 مهندساً ومصمماً متمرساً</span>
+            </div>
+          </div>
+          <div class="about-feat">
+            <div class="feat-icon">🌍</div>
+            <div>
+              <strong id="feat2-t">تواجد واسع</strong>
+              <span id="feat2-d">نخدم عملاء في 5 دول عربية</span>
+            </div>
+          </div>
+          <div class="about-feat">
+            <div class="feat-icon">✅</div>
+            <div>
+              <strong id="feat3-t">ضمان الجودة</strong>
+              <span id="feat3-d">نضمن جودة العمل ورضا العميل الكامل</span>
+            </div>
+          </div>
+          <div class="about-feat">
+            <div class="feat-icon">⚡</div>
+            <div>
+              <strong id="feat4-t">تسليم في الوقت</strong>
+              <span id="feat4-d">98% من مشاريعنا تُسلَّم في الموعد المحدد</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VALUES -->
+  <section class="section section-alt">
+    <div class="section-header fade-up">
+      <div class="section-tag" id="val-tag">قيمنا</div>
+      <h2 id="val-title">ما يميزنا</h2>
+      <p id="val-desc">مبادئ راسخة تحكم كل ما نقوم به</p>
+    </div>
+    <div class="values-grid">
+      <div class="value-card fade-up">
+        <div class="value-icon">🎯</div>
+        <h3 id="v1-t">الدقة والجودة</h3>
+        <p id="v1-d">نلتزم بأعلى معايير الجودة في كل تفصيل صغير، لأن العظمة تكمن في التفاصيل.</p>
+      </div>
+      <div class="value-card fade-up">
+        <div class="value-icon">💡</div>
+        <h3 id="v2-t">الإبداع والابتكار</h3>
+        <p id="v2-d">نؤمن بأن كل مساحة تحمل إمكانات لا محدودة، ونسعى لاستكشاف حلول جديدة دائماً.</p>
+      </div>
+      <div class="value-card fade-up">
+        <div class="value-icon">🤝</div>
+        <h3 id="v3-t">الشراكة الحقيقية</h3>
+        <p id="v3-d">عميلنا شريكنا في الرحلة الكاملة، نستمع ونتعاون لنحقق رؤيته بأمانة.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section class="section">
+    <div class="section-header fade-up">
+      <div class="section-tag" id="team-tag">فريقنا</div>
+      <h2 id="team-title">العقول المبدعة</h2>
+      <p id="team-desc">نخبة من المهندسين والمصممين ذوي الخبرة والشغف</p>
+    </div>
+    <div class="team-grid">
+      <div class="team-card fade-up">
+        <div class="team-avatar">ب</div>
+        <h3 id="tm1">بلال عمر</h3>
+        <span id="tm1-r">المؤسس والمدير التنفيذي</span>
+        <p id="tm1-d">معماري بخبرة 20 عاماً ورؤية إبداعية استثنائية.</p>
+      </div>
+      <div class="team-card fade-up">
+        <div class="team-avatar">ن</div>
+        <h3 id="tm2">نور الهدى</h3>
+        <span id="tm2-r">مديرة التصميم</span>
+        <p id="tm2-d">متخصصة في المزج بين الأساليب الكلاسيكية والعصرية.</p>
+      </div>
+      <div class="team-card fade-up">
+        <div class="team-avatar">ع</div>
+        <h3 id="tm3">عمر الشافعي</h3>
+        <span id="tm3-r">كبير المهندسين</span>
+        <p id="tm3-d">خبير في الهندسة الإنشائية والتفاصيل الميكانيكية.</p>
+      </div>
+      <div class="team-card fade-up">
+        <div class="team-avatar">ل</div>
+        <h3 id="tm4">لمى الحازمي</h3>
+        <span id="tm4-r">مصممة جرافيك وهوية</span>
+        <p id="tm4-d">مبدعة في رسم الهوية البصرية للمساحات والمشاريع.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-strip fade-up">
+    <h2 id="abt-cta-h">انضم إلى عائلة BEN</h2>
+    <p id="abt-cta-p">تواصل معنا وابدأ رحلة تحويل مساحتك اليوم</p>
+    <button class="btn-primary" onclick="showPage('contact')" id="abt-cta-btn">احجز استشارتك المجانية</button>
+  </div>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="logo">BEN</span>
+        <p id="footer-desc2">شركة رائدة في مجال الهندسة والتصميم الداخلي.</p>
+        <div class="social-links">
+          <a class="social-link" href="#">𝕏</a>
+          <a class="social-link" href="#">in</a>
+          <a class="social-link" href="#">📸</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>روابط سريعة</h4>
+        <ul class="footer-links">
+          <li><a onclick="showPage('home')">الرئيسية</a></li>
+          <li><a onclick="showPage('about')">من نحن</a></li>
+          <li><a onclick="showPage('portfolio')">أعمالنا</a></li>
+          <li><a onclick="showPage('contact')">تواصل معنا</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>تواصل معنا</h4>
+        <ul class="footer-links">
+          <li><a>📞 +966 50 000 0000</a></li>
+          <li><a>✉️ hello@ben-design.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2024 BEN – جميع الحقوق محفوظة</div>
+  </footer>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- PAGE: SERVICES                              -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="page" id="page-services">
+  <section class="section">
+    <div class="section-header fade-up">
+      <div class="section-tag">خدماتنا</div>
+      <h2 id="srv-title">حلول شاملة لكل مشروع</h2>
+      <p id="srv-desc">من الفكرة إلى التسليم، نوفر لك كل ما تحتاجه تحت سقف واحد</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card fade-up">
+        <div class="service-icon">🏠</div>
+        <h3 id="sv1-t">التصميم الداخلي السكني</h3>
+        <p id="sv1-d">نصمم الشقق، الفلل، والمنازل بأسلوب يعكس شخصيتك ويوفر الراحة والجمال في كل زاوية. نعمل مع كل الأساليب: الكلاسيك، الحديث، البوهيمي، والمعاصر.</p>
+        <a class="service-link" onclick="showPage('contact')">احجز استشارة ←</a>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-icon">🏢</div>
+        <h3 id="sv2-t">تصميم المكاتب التجارية</h3>
+        <p id="sv2-d">نبني بيئات عمل إبداعية تحفز الإنتاجية وتعكس هوية شركتك. من المكاتب الصغيرة إلى الشركات الكبرى.</p>
+        <a class="service-link" onclick="showPage('contact')">احجز استشارة ←</a>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-icon">🍽️</div>
+        <h3 id="sv3-t">تصميم المطاعم والمقاهي</h3>
+        <p id="sv3-d">نخلق أجواء مميزة في مطاعمك ومقاهيك تجذب العملاء وتجعل تجربتهم لا تُنسى.</p>
+        <a class="service-link" onclick="showPage('contact')">احجز استشارة ←</a>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-icon">📐</div>
+        <h3 id="sv4-t">الرفع المعماري والمخططات</h3>
+        <p id="sv4-d">نعد المخططات الهندسية الدقيقة بكافة صيغها، ونقدم مجسمات ثلاثية الأبعاد توضح النتيجة النهائية.</p>
+        <a class="service-link" onclick="showPage('contact')">احجز استشارة ←</a>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-icon">🛋️</div>
+        <h3 id="sv5-t">تأثيث وديكور متكامل</h3>
+        <p id="sv5-d">نختار الأثاث والديكورات التي تنسجم مع التصميم وتمنح المساحة طابعها الخاص.</p>
+        <a class="service-link" onclick="showPage('contact')">احجز استشارة ←</a>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-icon">🌿</div>
+        <h3 id="sv6-t">التصميم المستدام</h3>
+        <p id="sv6-d">حلول صديقة للبيئة باستخدام مواد مستدامة وأنظمة توفير الطاقة لبناء مستقبل أفضل.</p>
+        <a class="service-link" onclick="showPage('contact')">احجز استشارة ←</a>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-icon">💡</div>
+        <h3 id="sv7-t">تصميم الإضاءة</h3>
+        <p id="sv7-d">الإضاءة روح الفضاء. نصمم أنظمة إضاءة ذكية تخلق المزاج المناسب وتضفي الجمال على كل مكان.</p>
+        <a class="service-link" onclick="showPage('contact')">احجز استشارة ←</a>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-icon">🔧</div>
+        <h3 id="sv8-t">الإشراف على التنفيذ</h3>
+        <p id="sv8-d">نشرف على كل مراحل التنفيذ للتأكد من مطابقة العمل للمواصفات وتسليمه في المواعيد المحددة.</p>
+        <a class="service-link" onclick="showPage('contact')">احجز استشارة ←</a>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-icon">🎨</div>
+        <h3 id="sv9-t">الاستشارة اللونية</h3>
+        <p id="sv9-d">نساعدك في اختيار الألوان والمواد والأقمشة التي تتناسق مع بعضها وتحقق الانسجام البصري المثالي.</p>
+        <a class="service-link" onclick="showPage('contact')">احجز استشارة ←</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISUALIZER SECTION -->
+  <section class="visualizer-section">
+    <div class="section-header fade-up">
+      <div class="section-tag">تجربة تفاعلية</div>
+      <h2 id="vis-title">صمّم غرفتك معنا</h2>
+      <p id="vis-desc">استكشف أساليب التصميم المختلفة وشاهد كيف تبدو مساحتك</p>
+    </div>
+    <div class="visualizer-wrap fade-up">
+      <div class="visualizer-header">
+        <h3 id="vis-h">مستكشف أنماط التصميم</h3>
+        <p id="vis-p">اختر النمط المناسب لك وخصّص الألوان</p>
+      </div>
+      <div class="style-options" id="styleOptions">
+        <button class="style-chip selected" onclick="setStyle('modern')" id="st-modern">عصري</button>
+        <button class="style-chip" onclick="setStyle('classic')" id="st-classic">كلاسيك</button>
+        <button class="style-chip" onclick="setStyle('boho')" id="st-boho">بوهيمي</button>
+        <button class="style-chip" onclick="setStyle('minimal')" id="st-minimal">مينيمال</button>
+        <button class="style-chip" onclick="setStyle('industrial')" id="st-industrial">صناعي</button>
+      </div>
+      <div class="visualizer-canvas" id="visCanvas">
+        <div class="room-scene" id="roomScene"></div>
+      </div>
+      <div class="visualizer-controls">
+        <div class="ctrl-group">
+          <label id="ctrl-wall">لون الجدران</label>
+          <input type="color" id="wallColor" value="#f5ede4" oninput="updateRoom()">
+        </div>
+        <div class="ctrl-group">
+          <label id="ctrl-floor">لون الأرضية</label>
+          <input type="color" id="floorColor" value="#c4a882" oninput="updateRoom()">
+        </div>
+        <div class="ctrl-group">
+          <label id="ctrl-furn">لون الأثاث</label>
+          <input type="color" id="furnColor" value="#5d4432" oninput="updateRoom()">
+        </div>
+        <div class="ctrl-group">
+          <label id="ctrl-light">شدة الإضاءة</label>
+          <input type="range" id="lightLevel" min="0" max="100" value="70" oninput="updateRoom()">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-strip fade-up">
+    <h2 id="srv-cta-h">هل تريد معرفة المزيد عن خدماتنا؟</h2>
+    <p id="srv-cta-p">تواصل مع فريقنا الآن واحصل على عرض سعر مخصص لمشروعك</p>
+    <button class="btn-primary" onclick="showPage('contact')" id="srv-cta-btn">احصل على عرض سعر</button>
+  </div>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="logo">BEN</span>
+        <p>شركة رائدة في مجال الهندسة والتصميم الداخلي.</p>
+        <div class="social-links">
+          <a class="social-link" href="#">𝕏</a>
+          <a class="social-link" href="#">in</a>
+          <a class="social-link" href="#">📸</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>روابط سريعة</h4>
+        <ul class="footer-links">
+          <li><a onclick="showPage('home')">الرئيسية</a></li>
+          <li><a onclick="showPage('about')">من نحن</a></li>
+          <li><a onclick="showPage('portfolio')">أعمالنا</a></li>
+          <li><a onclick="showPage('contact')">تواصل معنا</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>تواصل معنا</h4>
+        <ul class="footer-links">
+          <li><a>📞 +966 50 000 0000</a></li>
+          <li><a>✉️ hello@ben-design.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2024 BEN – جميع الحقوق محفوظة</div>
+  </footer>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- PAGE: PORTFOLIO                             -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="page portfolio-full" id="page-portfolio">
+  <section class="section">
+    <div class="section-header fade-up">
+      <div class="section-tag" id="pf-tag">أعمالنا</div>
+      <h2 id="pf-title">معرض المشاريع</h2>
+      <p id="pf-desc">تصفح مجموعة من أبرز مشاريعنا المنجزة في مختلف القطاعات</p>
+    </div>
+    <div class="portfolio-filters fade-up" id="portFilters">
+      <button class="filter-btn active" onclick="filterPort(this,'all')" id="pf-all">الكل</button>
+      <button class="filter-btn" onclick="filterPort(this,'res')" id="pf-res">سكني</button>
+      <button class="filter-btn" onclick="filterPort(this,'com')" id="pf-com">تجاري</button>
+      <button class="filter-btn" onclick="filterPort(this,'rest')" id="pf-rest">مطاعم</button>
+      <button class="filter-btn" onclick="filterPort(this,'off')" id="pf-off">مكاتب</button>
+    </div>
+    <div class="portfolio-masonry" id="portGrid">
+      <div class="port-card fade-up" data-cat="res">
+        <div class="port-thumb" style="background:linear-gradient(135deg,#e8d5c4,#c4a88244)">
+          <div class="port-thumb-icon">🏠</div>
+          <span class="port-category" id="pc1">سكني</span>
+        </div>
+        <div class="port-info">
+          <h3 id="pp1-t">فيلا النخيل الفاخرة</h3>
+          <p id="pp1-d">تصميم داخلي كامل لفيلا مساحتها 800 م² بأسلوب معاصر أنيق.</p>
+          <div class="port-meta">
+            <span>📍 <span id="pp1-l">الرياض</span></span>
+            <span>📅 2024</span>
+            <span>📐 800 م²</span>
+          </div>
+        </div>
+      </div>
+      <div class="port-card fade-up" data-cat="off">
+        <div class="port-thumb" style="background:linear-gradient(135deg,#d4e3d4,#8aaa8044)">
+          <div class="port-thumb-icon">🏢</div>
+          <span class="port-category" id="pc2">مكاتب</span>
+        </div>
+        <div class="port-info">
+          <h3 id="pp2-t">مقر شركة التقنية السعودية</h3>
+          <p id="pp2-d">فضاء مكتبي مفتوح حديث لشركة تقنية يعزز التعاون والإبداع.</p>
+          <div class="port-meta">
+            <span>📍 <span id="pp2-l">جدة</span></span>
+            <span>📅 2023</span>
+            <span>📐 1200 م²</span>
+          </div>
+        </div>
+      </div>
+      <div class="port-card fade-up" data-cat="rest">
+        <div class="port-thumb" style="background:linear-gradient(135deg,#d4c5e8,#8a80aa44)">
+          <div class="port-thumb-icon">🍽️</div>
+          <span class="port-category" id="pc3">مطاعم</span>
+        </div>
+        <div class="port-info">
+          <h3 id="pp3-t">مطعم الأصالة العربية</h3>
+          <p id="pp3-d">أجواء تجمع بين الموروث التراثي والأناقة العصرية لتجربة طعام فريدة.</p>
+          <div class="port-meta">
+            <span>📍 <span id="pp3-l">الدمام</span></span>
+            <span>📅 2023</span>
+            <span>📐 350 م²</span>
+          </div>
+        </div>
+      </div>
+      <div class="port-card fade-up" data-cat="res">
+        <div class="port-thumb" style="background:linear-gradient(135deg,#e8ddc4,#c4b08044)">
+          <div class="port-thumb-icon">🏠</div>
+          <span class="port-category">سكني</span>
+        </div>
+        <div class="port-info">
+          <h3 id="pp4-t">شقة المعادي المميزة</h3>
+          <p id="pp4-d">تحويل شقة عادية إلى مساحة حياة راقية بأسلوب مينيمال جذاب.</p>
+          <div class="port-meta">
+            <span>📍 القاهرة</span>
+            <span>📅 2024</span>
+            <span>📐 180 م²</span>
+          </div>
+        </div>
+      </div>
+      <div class="port-card fade-up" data-cat="com">
+        <div class="port-thumb" style="background:linear-gradient(135deg,#c4d4e8,#8090c044)">
+          <div class="port-thumb-icon">🛍️</div>
+          <span class="port-category" id="pc5">تجاري</span>
+        </div>
+        <div class="port-info">
+          <h3 id="pp5-t">متجر الأزياء العصري</h3>
+          <p id="pp5-d">تصميم متجر أزياء فاخر يجسد الهوية البصرية للعلامة التجارية.</p>
+          <div class="port-meta">
+            <span>📍 دبي</span>
+            <span>📅 2023</span>
+            <span>📐 250 م²</span>
+          </div>
+        </div>
+      </div>
+      <div class="port-card fade-up" data-cat="rest">
+        <div class="port-thumb" style="background:linear-gradient(135deg,#e8c4c4,#c08080)">
+          <div class="port-thumb-icon">☕</div>
+          <span class="port-category">مطاعم</span>
+        </div>
+        <div class="port-info">
+          <h3 id="pp6-t">مقهى الصباح الهادئ</h3>
+          <p id="pp6-d">فضاء دافئ وملهم للاسترخاء يجمع بين البوهيمي والحديث بشكل ساحر.</p>
+          <div class="port-meta">
+            <span>📍 عمّان</span>
+            <span>📅 2024</span>
+            <span>📐 120 م²</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-strip fade-up">
+    <h2 id="pf-cta-h">أعجبتك أعمالنا؟</h2>
+    <p id="pf-cta-p">تواصل معنا لنناقش مشروعك القادم</p>
+    <button class="btn-primary" onclick="showPage('contact')" id="pf-cta-btn">ابدأ مشروعك الآن</button>
+  </div>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="logo">BEN</span>
+        <p>شركة رائدة في مجال الهندسة والتصميم الداخلي.</p>
+        <div class="social-links">
+          <a class="social-link" href="#">𝕏</a>
+          <a class="social-link" href="#">in</a>
+          <a class="social-link" href="#">📸</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>روابط سريعة</h4>
+        <ul class="footer-links">
+          <li><a onclick="showPage('home')">الرئيسية</a></li>
+          <li><a onclick="showPage('about')">من نحن</a></li>
+          <li><a onclick="showPage('services')">خدماتنا</a></li>
+          <li><a onclick="showPage('contact')">تواصل معنا</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>تواصل معنا</h4>
+        <ul class="footer-links">
+          <li><a>📞 +966 50 000 0000</a></li>
+          <li><a>✉️ hello@ben-design.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2024 BEN – جميع الحقوق محفوظة</div>
+  </footer>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- PAGE: CONTACT                               -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="page" id="page-contact">
+  <section class="section">
+    <div class="section-header fade-up">
+      <div class="section-tag" id="con-tag">تواصل معنا</div>
+      <h2 id="con-title">لنبدأ مشروعك معاً</h2>
+      <p id="con-desc">فريقنا جاهز للاستماع إليك والإجابة على جميع استفساراتك</p>
+    </div>
+    <div class="contact-grid fade-up">
+      <div class="contact-info">
+        <h2 id="con-h">اتصل بنا</h2>
+        <p id="con-p">نرحب بكل استفساراتك ومشاريعك. سنرد عليك خلال 24 ساعة على أقصى تقدير.</p>
+        <div class="contact-items">
+          <div class="contact-item">
+            <div class="contact-item-icon">📞</div>
+            <div>
+              <strong id="ci1-t">الهاتف</strong>
+              <span>+966 50 000 0000</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">✉️</div>
+            <div>
+              <strong id="ci2-t">البريد الإلكتروني</strong>
+              <span>hello@ben-design.com</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">📍</div>
+            <div>
+              <strong id="ci3-t">العنوان</strong>
+              <span id="ci3-v">الرياض، المملكة العربية السعودية</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">🕐</div>
+            <div>
+              <strong id="ci4-t">ساعات العمل</strong>
+              <span id="ci4-v">الأحد – الخميس: 9 ص – 6 م</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form">
+        <h3 id="form-title">أرسل لنا رسالة</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label id="lbl1">الاسم الكامل</label>
+            <input class="form-control" type="text" id="inp-name" placeholder="محمد أحمد">
+          </div>
+          <div class="form-group">
+            <label id="lbl2">البريد الإلكتروني</label>
+            <input class="form-control" type="email" id="inp-email" placeholder="example@email.com">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label id="lbl3">رقم الهاتف</label>
+            <input class="form-control" type="tel" id="inp-phone" placeholder="+966 5X XXX XXXX">
+          </div>
+          <div class="form-group">
+            <label id="lbl4">نوع المشروع</label>
+            <select class="form-select" id="inp-type">
+              <option id="opt0">اختر نوع المشروع</option>
+              <option id="opt1">سكني</option>
+              <option id="opt2">تجاري</option>
+              <option id="opt3">مكاتب</option>
+              <option id="opt4">مطاعم</option>
+              <option id="opt5">أخرى</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label id="lbl5">وصف المشروع</label>
+          <textarea class="form-control" id="inp-msg" placeholder="أخبرنا عن مشروعك ومتطلباتك..."></textarea>
+        </div>
+        <button class="submit-btn" onclick="submitForm()" id="submit-btn">إرسال الرسالة →</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="logo">BEN</span>
+        <p>شركة رائدة في مجال الهندسة والتصميم الداخلي.</p>
+        <div class="social-links">
+          <a class="social-link" href="#">𝕏</a>
+          <a class="social-link" href="#">in</a>
+          <a class="social-link" href="#">📸</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>روابط سريعة</h4>
+        <ul class="footer-links">
+          <li><a onclick="showPage('home')">الرئيسية</a></li>
+          <li><a onclick="showPage('about')">من نحن</a></li>
+          <li><a onclick="showPage('services')">خدماتنا</a></li>
+          <li><a onclick="showPage('portfolio')">أعمالنا</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>تواصل معنا</h4>
+        <ul class="footer-links">
+          <li><a>📞 +966 50 000 0000</a></li>
+          <li><a>✉️ hello@ben-design.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2024 BEN – جميع الحقوق محفوظة</div>
+  </footer>
+</div>
+
+<!-- ═══════════════════════ SCRIPTS ═══════════════════════ -->
+<script>
+let isAr = true;
+let currentStyle = 'modern';
+
+// ── TEXT CONTENT ──────────────────────────
+const translations = {
+  ar: {
+    lang: 'EN', dir: 'rtl', htmlLang: 'ar',
+    // Nav
+    'nav-home':'الرئيسية','nav-about':'من نحن','nav-services':'خدماتنا',
+    'nav-portfolio':'أعمالنا','nav-contact':'تواصل معنا','ctaBtn':'احجز استشارة',
+    'mm-home':'الرئيسية','mm-about':'من نحن','mm-services':'خدماتنا',
+    'mm-portfolio':'أعمالنا','mm-contact':'تواصل معنا','mm-cta':'احجز استشارة',
+    // Hero
+    'hero-badge':'شركة رائدة في التصميم الداخلي',
+    'hero-title':'نحوّل مساحاتك إلى <em>تحف فنية</em> تلهم',
+    'hero-desc':'نقدم حلولاً هندسية ومعمارية متكاملة تجمع بين الجمال الفني والوظيفة العملية، لنخلق بيئات تعكس شخصيتك وتلبي احتياجاتك.',
+    'hero-cta1':'اكتشف أعمالنا','hero-cta2':'احجز استشارة مجانية',
+    'stat1':'مشروع منجز','stat2':'سنة خبرة','stat3':'رضا العملاء',
+    'float-text':'أفضل شركة تصميم','float-sub':'جائزة 2024',
+    // Section 1
+    's-tag1':'خدماتنا','s-title1':'ماذا نقدم لك؟',
+    's-desc1':'نوفر طيفاً متكاملاً من الخدمات الهندسية والتصميمية لكل نوع من المشاريع',
+    'svc1-title':'التصميم الداخلي السكني','svc1-desc':'نصمم منازل وشققاً تعكس ذوقك وتوفر الراحة والأناقة في كل زاوية.',
+    'svc2-title':'تصميم المكاتب والمساحات التجارية','svc2-desc':'نبني بيئات عمل تحفز الإبداع وتعكس هوية شركتك بشكل احترافي.',
+    'svc3-title':'الرفع المعماري والتخطيط','svc3-desc':'نضع المخططات الهندسية الدقيقة التي تضمن تنفيذاً مثالياً للمشروع.',
+    'svc4-title':'الاستشارات اللونية والمواد','svc4-desc':'نساعدك في اختيار الألوان والمواد والأقمشة التي تنسجم مع رؤيتك.',
+    'svc5-title':'التصميم المستدام والأخضر','svc5-desc':'حلول تصميمية صديقة للبيئة توفر الطاقة وتحافظ على كوكبنا.',
+    'svc6-title':'الإشراف على التنفيذ','svc6-desc':'نشرف على كل مرحلة تنفيذ المشروع لضمان جودة العمل وفق المواصفات.',
+    // Process
+    'proc-tag':'منهجيتنا','proc-title':'كيف نعمل معك؟','proc-desc':'عملية مدروسة ومنهجية تضمن تحقيق رؤيتك بأعلى مستويات الجودة',
+    'step1-t':'الاستشارة الأولية','step1-d':'نلتقي بك لفهم احتياجاتك وتطلعاتك وميزانيتك بشكل كامل.',
+    'step2-t':'التصميم والتخطيط','step2-d':'نضع مفهوماً تصميمياً متكاملاً مع مخططات ثلاثية الأبعاد.',
+    'step3-t':'الاعتماد والتعديل','step3-d':'نراجع التصاميم معك ونجري التعديلات حتى تحصل على الكمال.',
+    'step4-t':'التنفيذ والتسليم','step4-d':'ننفذ المشروع بأعلى معايير الجودة ونسلمه في الوقت المحدد.',
+    // Portfolio preview
+    'port-tag':'أعمالنا','port-title':'مشاريع مختارة','port-desc':'نماذج من أحدث مشاريعنا في مجال التصميم الداخلي والهندسة',
+    'p1-t':'فيلا النخيل','p1-c':'تصميم سكني راقي','p2-t':'مكتب الفجر للأعمال','p2-c':'فضاء مكتبي احترافي',
+    'p3-t':'مطعم الأصالة','p3-c':'تصميم مطعم فاخر','see-all-btn':'عرض جميع المشاريع',
+    // Testimonials
+    'test-tag':'آراء عملائنا','test-title':'ماذا يقولون عنا؟','test-desc':'رضا عملائنا هو أكبر جائزة نحصل عليها',
+    't1':'"تجربة استثنائية من البداية للنهاية. الفريق فهم رؤيتي تماماً."',
+    't1-n':'أحمد الزهراني','t1-r':'مالك فيلا سكنية',
+    't2':'"حولوا مكتبنا الباهت إلى مساحة تلهم الفريق يومياً."',
+    't2-n':'سارة المحمدي','t2-r':'مديرة تنفيذية',
+    't3':'"المشروع تجاوز كل توقعاتي! النتيجة مذهلة."',
+    't3-n':'خالد العمري','t3-r':'صاحب مطعم',
+    // CTA
+    'cta-h':'هل أنت مستعد لتحويل مساحتك؟','cta-p':'تواصل معنا اليوم واحصل على استشارة مجانية',
+    'cta-main-btn':'ابدأ مشروعك الآن',
+    // Footer
+    'footer-desc':'شركة رائدة في مجال الهندسة والتصميم الداخلي، نحوّل المساحات إلى تجارب إنسانية فريدة.',
+    'f-link1-h':'روابط سريعة','f-link2-h':'خدماتنا','f-link3-h':'تواصل معنا',
+    'fl1':'الرئيسية','fl2':'من نحن','fl3':'خدماتنا','fl4':'أعمالنا',
+    'fs1':'التصميم السكني','fs2':'التصميم التجاري','fs3':'الرفع المعماري','fs4':'الإشراف على التنفيذ',
+    'f-addr':'📍 الرياض، المملكة العربية السعودية','footer-copy':'© 2024 BEN – جميع الحقوق محفوظة',
+    // About page
+    'badge-txt':'سنة خبرة','abt-tag':'قصتنا','abt-title':'نبني المساحات، نصنع الذكريات',
+    'abt-p1':'تأسست BEN عام 2012 على يد مجموعة من المهندسين والمصممين الشغوفين بفن التصميم الداخلي.',
+    'abt-p2':'على مدار أكثر من 12 عاماً، نفذنا أكثر من 150 مشروعاً متنوعاً في القطاعين السكني والتجاري.',
+    'feat1-t':'فريق متخصص','feat1-d':'أكثر من 25 مهندساً ومصمماً متمرساً',
+    'feat2-t':'تواجد واسع','feat2-d':'نخدم عملاء في 5 دول عربية',
+    'feat3-t':'ضمان الجودة','feat3-d':'نضمن جودة العمل ورضا العميل الكامل',
+    'feat4-t':'تسليم في الوقت','feat4-d':'98% من مشاريعنا تُسلَّم في الموعد المحدد',
+    'val-tag':'قيمنا','val-title':'ما يميزنا','val-desc':'مبادئ راسخة تحكم كل ما نقوم به',
+    'v1-t':'الدقة والجودة','v1-d':'نلتزم بأعلى معايير الجودة في كل تفصيل صغير.',
+    'v2-t':'الإبداع والابتكار','v2-d':'نؤمن بأن كل مساحة تحمل إمكانات لا محدودة.',
+    'v3-t':'الشراكة الحقيقية','v3-d':'عميلنا شريكنا في الرحلة الكاملة، نستمع ونتعاون لنحقق رؤيته.',
+    'team-tag':'فريقنا','team-title':'العقول المبدعة','team-desc':'نخبة من المهندسين والمصممين ذوي الخبرة والشغف',
+    'tm1':'بلال عمر','tm1-r':'المؤسس والمدير التنفيذي','tm1-d':'معماري بخبرة 20 عاماً.',
+    'tm2':'نور الهدى','tm2-r':'مديرة التصميم','tm2-d':'متخصصة في المزج بين الأساليب.',
+    'tm3':'عمر الشافعي','tm3-r':'كبير المهندسين','tm3-d':'خبير في الهندسة الإنشائية.',
+    'tm4':'لمى الحازمي','tm4-r':'مصممة جرافيك وهوية','tm4-d':'مبدعة في رسم الهوية البصرية.',
+    'abt-cta-h':'انضم إلى عائلة BEN','abt-cta-p':'تواصل معنا وابدأ رحلة تحويل مساحتك','abt-cta-btn':'احجز استشارتك المجانية',
+    // Services page
+    'srv-title':'حلول شاملة لكل مشروع','srv-desc':'من الفكرة إلى التسليم، نوفر لك كل ما تحتاجه تحت سقف واحد',
+    'sv1-t':'التصميم الداخلي السكني','sv1-d':'نصمم الشقق، الفلل، والمنازل بأسلوب يعكس شخصيتك.',
+    'sv2-t':'تصميم المكاتب التجارية','sv2-d':'نبني بيئات عمل إبداعية تحفز الإنتاجية.',
+    'sv3-t':'تصميم المطاعم والمقاهي','sv3-d':'نخلق أجواء مميزة في مطاعمك ومقاهيك.',
+    'sv4-t':'الرفع المعماري والمخططات','sv4-d':'نعد المخططات الهندسية الدقيقة بكافة صيغها.',
+    'sv5-t':'تأثيث وديكور متكامل','sv5-d':'نختار الأثاث والديكورات التي تنسجم مع التصميم.',
+    'sv6-t':'التصميم المستدام','sv6-d':'حلول صديقة للبيئة باستخدام مواد مستدامة.',
+    'sv7-t':'تصميم الإضاءة','sv7-d':'نصمم أنظمة إضاءة ذكية تخلق المزاج المناسب.',
+    'sv8-t':'الإشراف على التنفيذ','sv8-d':'نشرف على كل مراحل التنفيذ.',
+    'sv9-t':'الاستشارة اللونية','sv9-d':'نساعدك في اختيار الألوان والمواد المتناسقة.',
+    'vis-title':'صمّم غرفتك معنا','vis-desc':'استكشف أساليب التصميم المختلفة وشاهد كيف تبدو مساحتك',
+    'vis-h':'مستكشف أنماط التصميم','vis-p':'اختر النمط المناسب لك وخصّص الألوان',
+    'st-modern':'عصري','st-classic':'كلاسيك','st-boho':'بوهيمي','st-minimal':'مينيمال','st-industrial':'صناعي',
+    'ctrl-wall':'لون الجدران','ctrl-floor':'لون الأرضية','ctrl-furn':'لون الأثاث','ctrl-light':'شدة الإضاءة',
+    'srv-cta-h':'هل تريد معرفة المزيد عن خدماتنا؟','srv-cta-p':'تواصل مع فريقنا الآن',
+    'srv-cta-btn':'احصل على عرض سعر',
+    // Portfolio page
+    'pf-tag':'أعمالنا','pf-title':'معرض المشاريع','pf-desc':'تصفح مجموعة من أبرز مشاريعنا المنجزة في مختلف القطاعات',
+    'pf-all':'الكل','pf-res':'سكني','pf-com':'تجاري','pf-rest':'مطاعم','pf-off':'مكاتب',
+    'pc1':'سكني','pc2':'مكاتب','pc3':'مطاعم','pc5':'تجاري',
+    'pp1-t':'فيلا النخيل الفاخرة','pp1-d':'تصميم داخلي كامل لفيلا مساحتها 800 م² بأسلوب معاصر أنيق.','pp1-l':'الرياض',
+    'pp2-t':'مقر شركة التقنية السعودية','pp2-d':'فضاء مكتبي مفتوح حديث لشركة تقنية يعزز التعاون.','pp2-l':'جدة',
+    'pp3-t':'مطعم الأصالة العربية','pp3-d':'أجواء تجمع بين الموروث التراثي والأناقة العصرية.','pp3-l':'الدمام',
+    'pp4-t':'شقة المعادي المميزة','pp4-d':'تحويل شقة عادية إلى مساحة حياة راقية.',
+    'pp5-t':'متجر الأزياء العصري','pp5-d':'تصميم متجر أزياء فاخر يجسد الهوية البصرية.',
+    'pp6-t':'مقهى الصباح الهادئ','pp6-d':'فضاء دافئ وملهم للاسترخاء.',
+    'pf-cta-h':'أعجبتك أعمالنا؟','pf-cta-p':'تواصل معنا لنناقش مشروعك القادم','pf-cta-btn':'ابدأ مشروعك الآن',
+    // Contact page
+    'con-tag':'تواصل معنا','con-title':'لنبدأ مشروعك معاً','con-desc':'فريقنا جاهز للاستماع إليك والإجابة على جميع استفساراتك',
+    'con-h':'اتصل بنا','con-p':'نرحب بكل استفساراتك ومشاريعك. سنرد عليك خلال 24 ساعة.',
+    'ci1-t':'الهاتف','ci2-t':'البريد الإلكتروني','ci3-t':'العنوان','ci3-v':'الرياض، المملكة العربية السعودية',
+    'ci4-t':'ساعات العمل','ci4-v':'الأحد – الخميس: 9 ص – 6 م',
+    'form-title':'أرسل لنا رسالة','lbl1':'الاسم الكامل','lbl2':'البريد الإلكتروني',
+    'lbl3':'رقم الهاتف','lbl4':'نوع المشروع','lbl5':'وصف المشروع',
+    'opt0':'اختر نوع المشروع','opt1':'سكني','opt2':'تجاري','opt3':'مكاتب','opt4':'مطاعم','opt5':'أخرى',
+    'inp-name':'محمد أحمد','inp-email':'example@email.com','inp-phone':'+966 5X XXX XXXX',
+    'inp-msg':'أخبرنا عن مشروعك ومتطلباتك...',
+    'submit-btn':'إرسال الرسالة →',
+  },
+  en: {
+    lang: 'AR', dir: 'ltr', htmlLang: 'en',
+    'nav-home':'Home','nav-about':'About','nav-services':'Services',
+    'nav-portfolio':'Portfolio','nav-contact':'Contact','ctaBtn':'Book Consultation',
+    'mm-home':'Home','mm-about':'About','mm-services':'Services',
+    'mm-portfolio':'Portfolio','mm-contact':'Contact','mm-cta':'Book Consultation',
+    'hero-badge':'Leading Interior Design Company',
+    'hero-title':'We Transform Spaces Into <em>Inspiring Masterpieces</em>',
+    'hero-desc':'We provide integrated architectural and engineering solutions combining artistic beauty with practical functionality — creating environments that reflect your personality.',
+    'hero-cta1':'Explore Our Work','hero-cta2':'Book Free Consultation',
+    'stat1':'Projects Completed','stat2':'Years Experience','stat3':'Client Satisfaction',
+    'float-text':'Best Design Firm','float-sub':'Award 2024',
+    's-tag1':'Our Services','s-title1':'What We Offer',
+    's-desc1':'We provide a comprehensive range of engineering and design services for every type of project',
+    'svc1-title':'Residential Interior Design','svc1-desc':'We design homes and apartments that reflect your taste and provide comfort and elegance in every corner.',
+    'svc2-title':'Commercial Office Design','svc2-desc':'We build creative work environments that inspire productivity and reflect your brand identity.',
+    'svc3-title':'Architectural Drafting & Planning','svc3-desc':'We prepare precise engineering blueprints that ensure perfect project execution.',
+    'svc4-title':'Color & Material Consulting','svc4-desc':'We help you choose colors, materials, and fabrics that harmonize with your vision.',
+    'svc5-title':'Sustainable Green Design','svc5-desc':'Eco-friendly design solutions that save energy and preserve our planet.',
+    'svc6-title':'Construction Supervision','svc6-desc':'We oversee every phase of project execution to ensure quality meets specifications.',
+    'proc-tag':'Our Approach','proc-title':'How We Work With You','proc-desc':'A thoughtful, systematic process that ensures your vision is achieved at the highest quality levels',
+    'step1-t':'Initial Consultation','step1-d':'We meet with you to fully understand your needs, aspirations, and budget.',
+    'step2-t':'Design & Planning','step2-d':'We develop a complete design concept with 3D blueprints and visuals.',
+    'step3-t':'Review & Revision','step3-d':'We review designs together and make adjustments until perfection is achieved.',
+    'step4-t':'Execution & Delivery','step4-d':'We execute the project to the highest quality standards and deliver on time.',
+    'port-tag':'Our Work','port-title':'Featured Projects','port-desc':'A selection of our latest interior design and engineering projects',
+    'p1-t':'Al-Nakheel Villa','p1-c':'Premium Residential Design','p2-t':'Al-Fajr Business Office','p2-c':'Professional Office Space',
+    'p3-t':'Al-Asalah Restaurant','p3-c':'Luxury Restaurant Design','see-all-btn':'View All Projects',
+    'test-tag':'Client Reviews','test-title':'What They Say About Us','test-desc':'Client satisfaction is our greatest reward',
+    't1':'"An exceptional experience from start to finish. The team understood my vision perfectly."',
+    't1-n':'Ahmed Al-Zahrani','t1-r':'Villa Owner',
+    't2':'"They transformed our dull office into a space that inspires the team every day."',
+    't2-n':'Sara Al-Muhammadi','t2-r':'Executive Director',
+    't3':'"The project exceeded all my expectations! The result is stunning."',
+    't3-n':'Khalid Al-Omari','t3-r':'Restaurant Owner',
+    'cta-h':'Ready to Transform Your Space?','cta-p':'Contact us today and get a free consultation with our experts',
+    'cta-main-btn':'Start Your Project Now',
+    'footer-desc':'A leading company in engineering and interior design, transforming spaces into unique human experiences.',
+    'f-link1-h':'Quick Links','f-link2-h':'Services','f-link3-h':'Contact Us',
+    'fl1':'Home','fl2':'About','fl3':'Services','fl4':'Portfolio',
+    'fs1':'Residential Design','fs2':'Commercial Design','fs3':'Architectural Drafting','fs4':'Construction Supervision',
+    'f-addr':'📍 Riyadh, Saudi Arabia','footer-copy':'© 2024 BEN – All Rights Reserved',
+    'badge-txt':'Years of Experience','abt-tag':'Our Story','abt-title':'Building Spaces, Creating Memories',
+    'abt-p1':'BEN was founded in 2012 by a group of passionate engineers and designers, aiming to provide architectural solutions blending authenticity with modernity.',
+    'abt-p2':'Over 12+ years, we have executed more than 150 diverse projects in both residential and commercial sectors.',
+    'feat1-t':'Specialized Team','feat1-d':'More than 25 experienced engineers and designers',
+    'feat2-t':'Wide Presence','feat2-d':'Serving clients across 5 Arab countries',
+    'feat3-t':'Quality Guarantee','feat3-d':'We guarantee quality work and complete client satisfaction',
+    'feat4-t':'On-Time Delivery','feat4-d':'98% of our projects are delivered on the agreed schedule',
+    'val-tag':'Our Values','val-title':'What Sets Us Apart','val-desc':'Solid principles that govern everything we do',
+    'v1-t':'Precision & Quality','v1-d':'We commit to the highest quality standards in every small detail.',
+    'v2-t':'Creativity & Innovation','v2-d':'We believe every space holds unlimited potential and always seek new solutions.',
+    'v3-t':'True Partnership','v3-d':'Our client is our partner throughout the entire journey.',
+    'team-tag':'Our Team','team-title':'The Creative Minds','team-desc':'An elite group of experienced and passionate engineers and designers',
+    'tm1':'Bilal Omar','tm1-r':'Founder & CEO','tm1-d':'Architect with 20 years of experience and exceptional creative vision.',
+    'tm2':'Nour Al-Huda','tm2-r':'Design Director','tm2-d':'Specialist in blending classic and contemporary styles.',
+    'tm3':'Omar Al-Shafi\'i','tm3-r':'Chief Engineer','tm3-d':'Expert in structural engineering and mechanical details.',
+    'tm4':'Lama Al-Hazmi','tm4-r':'Graphic & Identity Designer','tm4-d':'Creative in crafting visual identities for spaces.',
+    'abt-cta-h':'Join the BEN Family','abt-cta-p':'Contact us and start transforming your space today','abt-cta-btn':'Book Your Free Consultation',
+    'srv-title':'Comprehensive Solutions for Every Project','srv-desc':'From concept to delivery, we provide everything you need under one roof',
+    'sv1-t':'Residential Interior Design','sv1-d':'We design apartments, villas, and homes in a style that reflects your personality.',
+    'sv2-t':'Commercial Office Design','sv2-d':'We build creative work environments that boost productivity.',
+    'sv3-t':'Restaurant & Café Design','sv3-d':'We create distinctive atmospheres in your restaurants and cafés.',
+    'sv4-t':'Architectural Drafting & Blueprints','sv4-d':'We prepare precise engineering plans in all formats.',
+    'sv5-t':'Complete Furniture & Décor','sv5-d':'We select furniture and décor that harmonize with the design.',
+    'sv6-t':'Sustainable Design','sv6-d':'Eco-friendly solutions using sustainable materials and energy systems.',
+    'sv7-t':'Lighting Design','sv7-d':'We design smart lighting systems that create the right mood.',
+    'sv8-t':'Construction Supervision','sv8-d':'We oversee all implementation phases for quality compliance.',
+    'sv9-t':'Color Consultation','sv9-d':'We help you choose harmonious colors, materials, and fabrics.',
+    'vis-title':'Design Your Room With Us','vis-desc':'Explore different design styles and see how your space could look',
+    'vis-h':'Design Style Explorer','vis-p':'Choose your preferred style and customize the colors',
+    'st-modern':'Modern','st-classic':'Classic','st-boho':'Bohemian','st-minimal':'Minimal','st-industrial':'Industrial',
+    'ctrl-wall':'Wall Color','ctrl-floor':'Floor Color','ctrl-furn':'Furniture Color','ctrl-light':'Light Intensity',
+    'srv-cta-h':'Want to Learn More About Our Services?','srv-cta-p':'Contact our team now and get a custom quote for your project',
+    'srv-cta-btn':'Get a Quote',
+    'pf-tag':'Our Work','pf-title':'Project Gallery','pf-desc':'Browse a selection of our most notable completed projects across various sectors',
+    'pf-all':'All','pf-res':'Residential','pf-com':'Commercial','pf-rest':'Restaurants','pf-off':'Offices',
+    'pc1':'Residential','pc2':'Offices','pc3':'Restaurants','pc5':'Commercial',
+    'pp1-t':'Al-Nakheel Luxury Villa','pp1-d':'Complete interior design for an 800m² villa in an elegant contemporary style.','pp1-l':'Riyadh',
+    'pp2-t':'Saudi Tech Company HQ','pp2-d':'Modern open office space for a tech company that enhances collaboration.','pp2-l':'Jeddah',
+    'pp3-t':'Al-Asalah Arabic Restaurant','pp3-d':'An atmosphere blending heritage tradition with contemporary elegance.','pp3-l':'Dammam',
+    'pp4-t':'Al-Maadi Premium Apartment','pp4-d':'Transforming an ordinary apartment into a sophisticated living space.',
+    'pp5-t':'Contemporary Fashion Store','pp5-d':'Luxury fashion store design embodying the brand\'s visual identity.',
+    'pp6-t':'Morning Serenity Café','pp6-d':'A warm, inspiring space for relaxation blending bohemian and modern.',
+    'pf-cta-h':'Like Our Work?','pf-cta-p':'Contact us to discuss your next project','pf-cta-btn':'Start Your Project Now',
+    'con-tag':'Contact Us','con-title':'Let\'s Start Your Project Together','con-desc':'Our team is ready to listen and answer all your questions',
+    'con-h':'Get In Touch','con-p':'We welcome all your inquiries and projects. We\'ll respond within 24 hours.',
+    'ci1-t':'Phone','ci2-t':'Email','ci3-t':'Address','ci3-v':'Riyadh, Saudi Arabia',
+    'ci4-t':'Working Hours','ci4-v':'Sun – Thu: 9 AM – 6 PM',
+    'form-title':'Send Us a Message','lbl1':'Full Name','lbl2':'Email Address',
+    'lbl3':'Phone Number','lbl4':'Project Type','lbl5':'Project Description',
+    'opt0':'Select Project Type','opt1':'Residential','opt2':'Commercial','opt3':'Offices','opt4':'Restaurants','opt5':'Other',
+    'inp-name':'John Smith','inp-email':'example@email.com','inp-phone':'+1 (555) 000-0000',
+    'inp-msg':'Tell us about your project and requirements...',
+    'submit-btn':'Send Message →',
+  }
+};
+
+function applyTranslations(lang) {
+  const t = translations[lang];
+  document.documentElement.lang = t.htmlLang;
+  document.documentElement.dir = t.dir;
+  document.body.classList.toggle('en', lang === 'en');
+  document.getElementById('langBtn').textContent = t.lang;
+
+  for (const [id, val] of Object.entries(t)) {
+    if (['lang','dir','htmlLang'].includes(id)) continue;
+    const el = document.getElementById(id);
+    if (!el) continue;
+    if (id === 'hero-title' || id === 'hero-badge') {
+      el.innerHTML = val;
+    } else if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+      el.placeholder = val;
+    } else {
+      el.textContent = val;
+    }
+  }
+  // hero title special
+  const ht = document.getElementById('hero-title');
+  if (ht) ht.innerHTML = t['hero-title'];
+}
+
+function toggleLang() {
+  isAr = !isAr;
+  applyTranslations(isAr ? 'ar' : 'en');
+}
+
+// ── PAGE NAVIGATION ────────────────────────
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  const navEl = document.getElementById('nav-' + name);
+  if (navEl) navEl.classList.add('active');
+  // close mobile menu if open
+  document.getElementById('mobileMenu').classList.remove('open');
+  document.querySelector('.hamburger').classList.remove('open');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  setTimeout(observeFadeUps, 100);
+}
+
+// ── SCROLL EFFECTS ─────────────────────────
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 20);
+  observeFadeUps();
+});
+
+function observeFadeUps() {
+  document.querySelectorAll('.fade-up').forEach(el => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight - 60) el.classList.add('visible');
+  });
+}
+
+// ── HAMBURGER ─────────────────────────────
+function toggleMenu() {
+  const menu = document.getElementById('mobileMenu');
+  const ham = document.querySelector('.hamburger');
+  menu.classList.toggle('open');
+  ham.classList.toggle('open');
+}
+
+// ── PORTFOLIO FILTER ───────────────────────
+function filterPort(btn, cat) {
+  document.querySelectorAll('#portFilters .filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('#portGrid .port-card').forEach(card => {
+    card.style.display = (cat === 'all' || card.dataset.cat === cat) ? 'block' : 'none';
+  });
+}
+
+// ── FORM SUBMIT ────────────────────────────
+function submitForm() {
+  const btn = document.getElementById('submit-btn');
+  btn.textContent = isAr ? '✅ تم الإرسال! سنتواصل معك قريباً' : '✅ Sent! We\'ll contact you soon';
+  btn.style.background = '#16A34A';
+  setTimeout(() => {
+    btn.textContent = isAr ? 'إرسال الرسالة →' : 'Send Message →';
+    btn.style.background = '';
+    ['inp-name','inp-email','inp-phone','inp-msg'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.value = '';
+    });
+    document.getElementById('inp-type').selectedIndex = 0;
+  }, 3500);
+}
+
+// ── ROOM VISUALIZER ────────────────────────
+const stylePresets = {
+  modern:     { wall:'#f5ede4', floor:'#c4a882', furn:'#5d4432', desc: { ar:'عصري نظيف', en:'Clean Modern' } },
+  classic:    { wall:'#e8dcc8', floor:'#8b6b4a', furn:'#4a3020', desc: { ar:'كلاسيكي فاخر', en:'Luxury Classic' } },
+  boho:       { wall:'#f0ebe3', floor:'#b8956a', furn:'#6b4a2a', desc: { ar:'بوهيمي دافئ', en:'Warm Bohemian' } },
+  minimal:    { wall:'#f7f5f3', floor:'#d4c8bc', furn:'#888078', desc: { ar:'مينيمال أنيق', en:'Elegant Minimal' } },
+  industrial: { wall:'#e8e4dc', floor:'#707070', furn:'#404040', desc: { ar:'صناعي عصري', en:'Modern Industrial' } }
+};
+
+function setStyle(style) {
+  currentStyle = style;
+  document.querySelectorAll('.style-chip').forEach(c => c.classList.remove('selected'));
+  event.target.classList.add('selected');
+  const p = stylePresets[style];
+  document.getElementById('wallColor').value = p.wall;
+  document.getElementById('floorColor').value = p.floor;
+  document.getElementById('furnColor').value = p.furn;
+  updateRoom();
+}
+
+function updateRoom() {
+  const wall = document.getElementById('wallColor').value;
+  const floor = document.getElementById('floorColor').value;
+  const furn = document.getElementById('furnColor').value;
+  const light = document.getElementById('lightLevel').value / 100;
+  const brightness = 0.6 + light * 0.5;
+  const canvas = document.getElementById('visCanvas');
+  canvas.style.filter = `brightness(${brightness})`;
+  const scene = document.getElementById('roomScene');
+  scene.innerHTML = `
+    <svg viewBox="0 0 600 280" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+      <defs>
+        <linearGradient id="wallGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" style="stop-color:${lighten(wall,20)}"/>
+          <stop offset="100%" style="stop-color:${wall}"/>
+        </linearGradient>
+        <linearGradient id="floorGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" style="stop-color:${floor}"/>
+          <stop offset="100%" style="stop-color:${darken(floor,15)}"/>
+        </linearGradient>
+        <filter id="shadow"><feDropShadow dx="2" dy="4" stdDeviation="4" flood-opacity="0.2"/></filter>
+      </defs>
+      <!-- Wall -->
+      <rect x="0" y="0" width="600" height="200" fill="url(#wallGrad)"/>
+      <!-- Floor -->
+      <ellipse cx="300" cy="195" rx="290" ry="30" fill="#00000015"/>
+      <rect x="0" y="200" width="600" height="80" fill="url(#floorGrad)"/>
+      <!-- Floor lines -->
+      <line x1="0" y1="220" x2="600" y2="220" stroke="${darken(floor,10)}" stroke-width="1" opacity="0.4"/>
+      <line x1="0" y1="240" x2="600" y2="240" stroke="${darken(floor,10)}" stroke-width="1" opacity="0.4"/>
+      <line x1="0" y1="260" x2="600" y2="260" stroke="${darken(floor,10)}" stroke-width="1" opacity="0.4"/>
+      <!-- Window -->
+      <rect x="230" y="30" width="140" height="100" rx="4" fill="${lighten(wall,40)}" stroke="${darken(wall,10)}" stroke-width="2"/>
+      <line x1="300" y1="30" x2="300" y2="130" stroke="${darken(wall,10)}" stroke-width="2"/>
+      <line x1="230" y1="80" x2="370" y2="80" stroke="${darken(wall,10)}" stroke-width="2"/>
+      <rect x="232" y="32" width="66" height="46" rx="2" fill="#cceeff" opacity="0.5"/>
+      <rect x="302" y="32" width="66" height="46" rx="2" fill="#cceeff" opacity="0.5"/>
+      <!-- Light effect -->
+      <ellipse cx="300" cy="110" rx="70" ry="60" fill="#ffffe0" opacity="${0.15 * light}"/>
+      <!-- Sofa -->
+      <rect x="140" y="160" width="200" height="50" rx="8" fill="${furn}" filter="url(#shadow)"/>
+      <rect x="135" y="150" width="210" height="20" rx="6" fill="${lighten(furn,15)}"/>
+      <rect x="135" y="148" width="16" height="62" rx="4" fill="${lighten(furn,10)}"/>
+      <rect x="329" y="148" width="16" height="62" rx="4" fill="${lighten(furn,10)}"/>
+      <rect x="152" y="170" width="55" height="35" rx="4" fill="${lighten(furn,20)}" opacity="0.7"/>
+      <rect x="215" y="170" width="55" height="35" rx="4" fill="${lighten(furn,20)}" opacity="0.7"/>
+      <rect x="278" y="170" width="55" height="35" rx="4" fill="${lighten(furn,20)}" opacity="0.7"/>
+      <!-- Coffee table -->
+      <rect x="185" y="215" width="110" height="6" rx="3" fill="${darken(furn,10)}" filter="url(#shadow)"/>
+      <rect x="195" y="221" width="6" height="18" fill="${darken(furn,10)}"/>
+      <rect x="279" y="221" width="6" height="18" fill="${darken(furn,10)}"/>
+      <!-- Rug -->
+      <ellipse cx="240" cy="220" rx="115" ry="18" fill="${lighten(furn,35)}" opacity="0.4"/>
+      <!-- Plant -->
+      <rect x="470" y="170" width="20" height="40" rx="3" fill="${darken(furn,5)}"/>
+      <circle cx="480" cy="155" r="22" fill="${furn==='#404040'?'#556b2f':'#5a8a4a'}" opacity="0.85"/>
+      <circle cx="466" cy="165" r="14" fill="${furn==='#404040'?'#4a5e2a':'#4a7a3a'}" opacity="0.8"/>
+      <circle cx="494" cy="163" r="16" fill="${furn==='#404040'?'#4a5e2a':'#4a7a3a'}" opacity="0.8"/>
+      <!-- Lamp -->
+      <rect x="100" y="100" width="4" height="100" fill="${darken(furn,5)}"/>
+      <polygon points="88,100 124,100 110,60" fill="${lighten(furn,30)}" opacity="0.9"/>
+      <!-- Wall art -->
+      <rect x="380" y="40" width="80" height="60" rx="4" fill="${lighten(wall,30)}" stroke="${darken(wall,15)}" stroke-width="1.5"/>
+      <circle cx="420" cy="70" r="18" fill="${furn}" opacity="0.3"/>
+      <rect x="395" y="55" width="50" height="30" rx="3" fill="${furn}" opacity="0.15"/>
+      <!-- Pillow decorations on sofa -->
+      <rect x="155" y="154" width="40" height="32" rx="4" fill="${lighten(furn,40)}" opacity="0.8"/>
+      <rect x="205" y="154" width="40" height="32" rx="4" fill="${lighten(wall,15)}" opacity="0.7"/>
+    </svg>
+  `;
+}
+
+function lighten(hex, pct) {
+  return adjustHex(hex, pct);
+}
+function darken(hex, pct) {
+  return adjustHex(hex, -pct);
+}
+function adjustHex(hex, pct) {
+  let n = parseInt(hex.replace('#',''),16);
+  let r = Math.min(255, Math.max(0, ((n>>16)&255) + Math.round(255*pct/100)));
+  let g = Math.min(255, Math.max(0, ((n>>8)&255)  + Math.round(255*pct/100)));
+  let b = Math.min(255, Math.max(0, (n&255)         + Math.round(255*pct/100)));
+  return '#'+[r,g,b].map(x=>x.toString(16).padStart(2,'0')).join('');
+}
+
+// ── INIT ───────────────────────────────────
+window.addEventListener('DOMContentLoaded', () => {
+  observeFadeUps();
+  updateRoom();
+  setTimeout(observeFadeUps, 300);
+});
+</script>
+</body>
+</html>
